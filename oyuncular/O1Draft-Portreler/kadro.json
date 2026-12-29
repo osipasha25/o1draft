@@ -1,0 +1,237 @@
+[
+  {
+    "club": 0,
+    "name": "Abdülkerim",
+    "path": "galatasaray/abdulkerim.webp"
+  },
+  {
+    "club": 0,
+    "name": "Deniz Gül",
+    "path": "galatasaray/deniz-gul.webp"
+  },
+  {
+    "club": 0,
+    "name": "Barış Alper",
+    "path": "galatasaray/baris-alper.webp"
+  },
+  {
+    "club": 0,
+    "name": "Leroy Sané",
+    "path": "galatasaray/leroy-sane.webp"
+  },
+  {
+    "club": 0,
+    "name": "Osimhen",
+    "path": "galatasaray/osimhen.webp"
+  },
+  {
+    "club": 0,
+    "name": "Rafa Leao",
+    "path": "galatasaray/rafa-leao.webp"
+  },
+  {
+    "club": 0,
+    "name": "Alexey Batrakov",
+    "path": "galatasaray/alexey-batrakov.webp"
+  },
+  {
+    "club": 1,
+    "name": "Marco Asensio",
+    "path": "fenerbahce/marco-asensio.webp"
+  },
+  {
+    "club": 1,
+    "name": "Škriniar",
+    "path": "fenerbahce/skriniar.webp"
+  },
+  {
+    "club": 1,
+    "name": "Jayden Oosterwolde",
+    "path": "fenerbahce/jayden-oosterwolde.webp"
+  },
+  {
+    "club": 1,
+    "name": "Mason Greenwood",
+    "path": "fenerbahce/mason-greenwood.webp"
+  },
+  {
+    "club": 1,
+    "name": "Oğuz Aydın",
+    "path": "fenerbahce/oguz-aydin.webp"
+  },
+  {
+    "club": 1,
+    "name": "Archie Brown",
+    "path": "fenerbahce/archie-brown.webp"
+  },
+  {
+    "club": 2,
+    "name": "Amir Murillo",
+    "path": "besiktas/amir-murillo.webp"
+  },
+  {
+    "club": 2,
+    "name": "Olaitan",
+    "path": "besiktas/olaitan.webp"
+  },
+  {
+    "club": 2,
+    "name": "İlhan Fakılı",
+    "path": "besiktas/ilhan-fakili.webp"
+  },
+  {
+    "club": 2,
+    "name": "Nübel",
+    "path": "besiktas/nubel.webp"
+  },
+  {
+    "club": 2,
+    "name": "Trossard",
+    "path": "besiktas/trossard.webp"
+  },
+  {
+    "club": 2,
+    "name": "Vlahovic",
+    "path": "besiktas/vlahovic.webp"
+  },
+  {
+    "club": 2,
+    "name": "Orkun Kökçü",
+    "path": "besiktas/orkun-kokcu.webp"
+  },
+  {
+    "club": 3,
+    "name": "Salah",
+    "path": "trabzonspor/salah.webp"
+  },
+  {
+    "club": 3,
+    "name": "Richarlison",
+    "path": "trabzonspor/richarlison.webp"
+  },
+  {
+    "club": 3,
+    "name": "Ernest Muci",
+    "path": "trabzonspor/ernest-muci.webp"
+  },
+  {
+    "club": 4,
+    "name": "Eren Tozlu",
+    "path": "erzurumspor/eren-tozlu.webp"
+  },
+  {
+    "club": 4,
+    "name": "Mustafa Fettahoğlu",
+    "path": "erzurumspor/mustafa-fettahoglu.webp"
+  },
+  {
+    "club": 4,
+    "name": "Miguel Cardoso",
+    "path": "erzurumspor/miguel-cardoso.webp"
+  },
+  {
+    "club": 5,
+    "name": "Gift Orban",
+    "path": "diyarbakir/gift-orban.webp"
+  },
+  {
+    "club": 5,
+    "name": "Dia Saba",
+    "path": "diyarbakir/dia-saba.webp"
+  },
+  {
+    "club": 5,
+    "name": "Alban Lafont",
+    "path": "diyarbakir/alban-lafont.webp"
+  },
+  {
+    "club": 6,
+    "name": "Cengiz Ünder",
+    "path": "corum-fk/cengiz-under.webp"
+  },
+  {
+    "club": 6,
+    "name": "Çağlar Söyüncü",
+    "path": "corum-fk/caglar-soyuncu.webp"
+  },
+  {
+    "club": 6,
+    "name": "Moukoko",
+    "path": "corum-fk/moukoko.webp"
+  },
+  {
+    "club": 7,
+    "name": "Arda Güler",
+    "path": "real-madrid/arda-guler.webp"
+  },
+  {
+    "club": 7,
+    "name": "Mbappé",
+    "path": "real-madrid/mbappe.webp"
+  },
+  {
+    "club": 7,
+    "name": "Bellingham",
+    "path": "real-madrid/bellingham.webp"
+  },
+  {
+    "club": 8,
+    "name": "Raphinha",
+    "path": "barcelona/raphinha.webp"
+  },
+  {
+    "club": 8,
+    "name": "Yamal",
+    "path": "barcelona/yamal.webp"
+  },
+  {
+    "club": 8,
+    "name": "Pedri",
+    "path": "barcelona/pedri.webp"
+  },
+  {
+    "club": 9,
+    "name": "Qazım Laci",
+    "path": "rizespor/qazim-laci.webp"
+  },
+  {
+    "club": 9,
+    "name": "Ali Sowe",
+    "path": "rizespor/ali-sowe.webp"
+  },
+  {
+    "club": 9,
+    "name": "Taha Şahin",
+    "path": "rizespor/taha-sahin.webp"
+  },
+  {
+    "club": 10,
+    "name": "Olise",
+    "path": "diger/olise.webp"
+  },
+  {
+    "club": 10,
+    "name": "Kimmich",
+    "path": "diger/kimmich.webp"
+  },
+  {
+    "club": 10,
+    "name": "Ronaldo",
+    "path": "diger/ronaldo.webp"
+  },
+  {
+    "club": 10,
+    "name": "Messi",
+    "path": "diger/messi.webp"
+  },
+  {
+    "club": 10,
+    "name": "Neymar",
+    "path": "diger/neymar.webp"
+  },
+  {
+    "club": 10,
+    "name": "Matheus Cunha",
+    "path": "diger/matheus-cunha.webp"
+  }
+]
