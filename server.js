@@ -83,7 +83,7 @@ const server=http.createServer(async(req,res)=>{
  fs.createReadStream(__dirname+'/'+name).on('error',()=>res.destroy()).pipe(res)
  }catch{res.writeHead(400);res.end()}
 })
-const port=Number(process.env.O1_PORT)||8787
+const port=Number(process.env.PORT||process.env.O1_PORT)||8787
 server.listen(port,'0.0.0.0',()=>{
  if(process.argv.includes('--open'))require('node:child_process').spawn('explorer.exe',['http://localhost:'+port],{windowsHide:true})
  console.log('O1 Draft   http://localhost:'+port)

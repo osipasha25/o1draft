@@ -99,7 +99,7 @@ for(let team=0;team<names.length;team++){
  names[team].forEach((name,k)=>{
   const entry=newPortraits.find(r=>r.club===team&&r.name===name)
   if(!entry)throw Error('Portre bulunamadı: '+name)
-  const meta=portraitMetadata[entry.path];const image=new Image();image.src='oyuncular/optimize-portreler/'+entry.path+'?v='+meta.version
+  const meta=portraitMetadata[entry.path];const image=new Image();image.src='oyuncular/O1Draft-Portreler/'+entry.path+'?v='+meta.version
   portraits[team][k]={image,column:0,count:1,bounds:meta.bounds}
  })
 }
