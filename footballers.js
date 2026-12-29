@@ -1,0 +1,105 @@
+const clubs=[
+ ['Galatasaray','#ed263e','#ffc127','Osimhen · Rafa Leao · Alexey Batrakov','GS'],
+ ['Fenerbahçe','#2546b8','#ffe440','Mason Greenwood · Oğuz Aydın · Archie Brown','FB'],
+ ['Beşiktaş','#282d40','#f4faff','Trossard · Vlahovic · Orkun Kökçü','BJK'],
+ ['Trabzonspor','#97244b','#51caff','Salah · Richarlison · Ernest Muci','TS'],
+ ['Erzurumspor','#e4f4ff','#2387ec','Eren Tozlu · Mustafa Fettahoğlu · Miguel Cardoso','ERZ'],
+ ['Diyarbakır','#00a665','#ff343f','Gift Orban · Dia Saba · Alban Lafont','DİY']
+]
+const classes=[['Hız','Hız',382,700,785],['Sıçrama','Sıçrama',337,785,795],['Şut','Şut',323,675,930]]
+const ink='#091332'
+function shape(c,fill,points,line=3){
+ c.beginPath();points.forEach(([x,y],idx)=>idx?c.lineTo(x,y):c.moveTo(x,y));c.closePath();finish(c,fill,line)
+}
+function finish(c,color,line){
+ c.fillStyle=color;c.fill()
+ if(line){c.strokeStyle=ink;c.lineWidth=line;c.stroke()}
+}
+function oval(c,x,y,w,h,color,line=0){
+ c.beginPath();c.ellipse(x,y,w,h,0,0,Math.PI*2);finish(c,color,line)
+}
+function rect(c,x,y,w,h,r,color,line=0){
+ c.beginPath();c.roundRect(x,y,w,h,r);finish(c,color,line)
+}
+
+const names=clubs.map(t=>t[3].split(' · '))
+const heads=['gs','fb','bjk','ts','erz','diy'].map(code=>{
+ const image=new Image()
+
+ return image
+})
+// Her 18 oyuncu sprite'ında ölçülmüş gerçek çene alt oranı
+
+
+
+function drawBoot(c,primary,accent){
+ const upper=new Path2D('M-29 12 Q-34 8 -32 -3 L-28 -21 Q-26 -26 -20 -23 L-10 -16 L3 -14 Q10 -11 15 -5 L30 1 Q42 5 40 13 Q38 20 24 21 L-23 21 Q-29 20 -29 12Z')
+ const leather=c.createLinearGradient(-16,-23,8,20)
+ leather.addColorStop(0,'#385276')
+ leather.addColorStop(.5,'#182844')
+ leather.addColorStop(1,'#080f24')
+ c.fillStyle=leather;c.fill(upper)
+ c.strokeStyle='#070d1d';c.lineWidth=3;c.stroke(upper)
+ const sole=new Path2D('M-31 12 Q-18 17 3 15 L28 13 Q35 12 40 9 L39 17 Q35 23 24 24 L-24 24 Q-30 22 -31 12Z')
+ c.fillStyle=primary;c.fill(sole);c.stroke(sole)
+ for(const x of [-22,-7,13,28])rect(c,x,21,6,5,1.4,'#101729',1)
+ shape(c,accent,[[-27,-16],[-15,-10],[-17,1],[-28,6]],0)
+ shape(c,accent,[[10,4],[17,2],[31,7],[23,10]],0)
+ for(let i=0;i<3;i++){
+ c.beginPath();c.moveTo(-9+i*6,-10+i*2);c.lineTo(-14+i*7,-3+i*3)
+ c.strokeStyle='#eef6ff';c.lineWidth=2.6;c.stroke()
+ }
+}
+function footballer(c,team,k,dir,x,y,run=0,kick=0,air=false,nod=0){
+ const [,primary,accent]=clubs[team]
+ c.save();c.translate(x,y);c.scale(dir,1)
+ c.lineCap='round';c.lineJoin='round'
+ c.save();c.translate(-23,-40);c.rotate(-kick*.46);c.translate(20,12)
+ drawBoot(c,primary,accent)
+ c.restore()
+
+ const sprite=portraits[team][k]
+ c.translate(-12+3*nod,-31+nod)
+ c.rotate(nod*.28)
+ const bounds=getHeadBounds(sprite)
+ if(bounds){
+  const {x,y,w,h}=bounds
+  const scale=Math.min(102/h,98/w),height=h*scale,width=w*scale
+  c.drawImage(sprite.image,x,y,w,h,-width/2,-height,width,height)
+ }
+ c.restore()
+}
+const portraits=heads.map(image=>[0,1,2].map(column=>({image,column,count:3})))
+const added=[
+ [[6,'Cengiz Ünder'],[6,'Çağlar Söyüncü'],[6,'Moukoko'],[2,'Amir Murillo'],[2,'Olaitan']],
+ [[2,'İlhan Fakılı'],[2,'Nübel'],[7,'Arda Güler'],[7,'Mbappé'],[7,'Bellingham']],
+ [[0,'Abdülkerim'],[0,'Deniz Gül'],[0,'Barış Alper'],[0,'Leroy Sané'],[1,'Marco Asensio']],
+ [[1,'Škriniar'],[1,'Jayden Oosterwolde'],[8,'Raphinha'],[8,'Yamal'],[8,'Pedri']],
+ [[9,'Qazım Laci'],[9,'Ali Sowe'],[9,'Taha Şahin'],[10,'Olise'],[10,'Kimmich']],
+ [[10,'Ronaldo'],[10,'Messi'],[10,'Neymar'],[10,'Matheus Cunha']]
+]
+clubs.push(['Çorum FK','#c62139','#111827','','ÇFK'],['Real Madrid','#f5f4ff','#6046a9','','RM'],['Barcelona','#253683','#b11943','','BAR'],['Rizespor','#2676c2','#19a163','','RİZ'],['Diğer','#182838','#f6bc48','','★'])
+while(names.length<clubs.length){names.push([]);portraits.push([])}
+added.forEach((group,i)=>{
+ const image=new Image()
+
+ group.forEach(([team,name],column)=>{
+ names[team].push(name)
+ portraits[team].push({image,column,count:group.length})
+ })
+})
+
+function getHeadBounds(sprite){
+ if(!sprite.image.naturalWidth)return null
+ return sprite.bounds||{x:0,y:0,w:sprite.image.naturalWidth,h:sprite.image.naturalHeight}
+}
+const portraitMetadata={"barcelona/pedri.webp": {"bounds": {"x": 40, "y": 15, "w": 304, "h": 354}, "version": "d40c4a649a31"}, "barcelona/raphinha.webp": {"bounds": {"x": 38, "y": 15, "w": 308, "h": 354}, "version": "1be11a614eb4"}, "barcelona/yamal.webp": {"bounds": {"x": 36, "y": 15, "w": 312, "h": 354}, "version": "61efca2ddf91"}, "besiktas/amir-murillo.webp": {"bounds": {"x": 46, "y": 15, "w": 292, "h": 354}, "version": "fe4d294736ee"}, "besiktas/ilhan-fakili.webp": {"bounds": {"x": 38, "y": 15, "w": 308, "h": 354}, "version": "1e5f9b171650"}, "besiktas/nubel.webp": {"bounds": {"x": 44, "y": 15, "w": 296, "h": 354}, "version": "041551cf0541"}, "besiktas/olaitan.webp": {"bounds": {"x": 42, "y": 15, "w": 300, "h": 354}, "version": "4eaa466da38d"}, "besiktas/orkun-kokcu.webp": {"bounds": {"x": 45, "y": 15, "w": 294, "h": 354}, "version": "8b1dfc0f7192"}, "besiktas/trossard.webp": {"bounds": {"x": 49, "y": 15, "w": 286, "h": 354}, "version": "4b75eb57d3a2"}, "besiktas/vlahovic.webp": {"bounds": {"x": 53, "y": 15, "w": 278, "h": 354}, "version": "0025f4e10a60"}, "corum-fk/caglar-soyuncu.webp": {"bounds": {"x": 35, "y": 15, "w": 314, "h": 354}, "version": "8b9a57f8a9f5"}, "corum-fk/cengiz-under.webp": {"bounds": {"x": 46, "y": 15, "w": 292, "h": 354}, "version": "4f8fad484160"}, "corum-fk/moukoko.webp": {"bounds": {"x": 35, "y": 15, "w": 314, "h": 354}, "version": "d72e4c25c0fc"}, "diger/kimmich.webp": {"bounds": {"x": 48, "y": 15, "w": 287, "h": 354}, "version": "d8c5d3801f1e"}, "diger/matheus-cunha.webp": {"bounds": {"x": 44, "y": 15, "w": 296, "h": 354}, "version": "3fb592b8556b"}, "diger/messi.webp": {"bounds": {"x": 48, "y": 15, "w": 287, "h": 354}, "version": "412dbebb89a5"}, "diger/neymar.webp": {"bounds": {"x": 43, "y": 15, "w": 298, "h": 354}, "version": "48e4b597bf66"}, "diger/olise.webp": {"bounds": {"x": 27, "y": 15, "w": 330, "h": 354}, "version": "78ad0b519c53"}, "diger/ronaldo.webp": {"bounds": {"x": 50, "y": 15, "w": 284, "h": 354}, "version": "bfdb9ca2a3aa"}, "diyarbakir/alban-lafont.webp": {"bounds": {"x": 48, "y": 15, "w": 287, "h": 354}, "version": "b7b4e8fc4fbe"}, "diyarbakir/dia-saba.webp": {"bounds": {"x": 52, "y": 15, "w": 279, "h": 354}, "version": "9a5fbb1ee814"}, "diyarbakir/gift-orban.webp": {"bounds": {"x": 26, "y": 15, "w": 332, "h": 354}, "version": "a5f10a70eda3"}, "erzurumspor/eren-tozlu.webp": {"bounds": {"x": 46, "y": 15, "w": 291, "h": 354}, "version": "ab0dca779f61"}, "erzurumspor/miguel-cardoso.webp": {"bounds": {"x": 44, "y": 15, "w": 296, "h": 354}, "version": "632f7edffb32"}, "erzurumspor/mustafa-fettahoglu.webp": {"bounds": {"x": 44, "y": 15, "w": 295, "h": 354}, "version": "b48edd7280c1"}, "fenerbahce/archie-brown.webp": {"bounds": {"x": 41, "y": 15, "w": 302, "h": 354}, "version": "8df8342a717d"}, "fenerbahce/jayden-oosterwolde.webp": {"bounds": {"x": 43, "y": 15, "w": 298, "h": 354}, "version": "819779d84112"}, "fenerbahce/marco-asensio.webp": {"bounds": {"x": 41, "y": 15, "w": 302, "h": 354}, "version": "a0797d8d1450"}, "fenerbahce/mason-greenwood.webp": {"bounds": {"x": 47, "y": 15, "w": 290, "h": 354}, "version": "5a393225ab44"}, "fenerbahce/oguz-aydin.webp": {"bounds": {"x": 44, "y": 15, "w": 296, "h": 354}, "version": "c55cdbfa1e8c"}, "fenerbahce/skriniar.webp": {"bounds": {"x": 47, "y": 15, "w": 290, "h": 354}, "version": "3676ada4b029"}, "galatasaray/abdulkerim.webp": {"bounds": {"x": 37, "y": 15, "w": 309, "h": 354}, "version": "593649f20c8f"}, "galatasaray/alexey-batrakov.webp": {"bounds": {"x": 40, "y": 15, "w": 304, "h": 354}, "version": "6d1d817347c6"}, "galatasaray/baris-alper.webp": {"bounds": {"x": 36, "y": 15, "w": 312, "h": 354}, "version": "3a79f63f7d2b"}, "galatasaray/deniz-gul.webp": {"bounds": {"x": 47, "y": 15, "w": 290, "h": 354}, "version": "9f76a071abe1"}, "galatasaray/leroy-sane.webp": {"bounds": {"x": 43, "y": 15, "w": 298, "h": 354}, "version": "e1cbf954bb17"}, "galatasaray/osimhen.webp": {"bounds": {"x": 40, "y": 15, "w": 304, "h": 354}, "version": "5d26268a4a34"}, "galatasaray/rafa-leao.webp": {"bounds": {"x": 33, "y": 15, "w": 317, "h": 354}, "version": "f9d93485d115"}, "real-madrid/arda-guler.webp": {"bounds": {"x": 42, "y": 15, "w": 299, "h": 354}, "version": "d328342e6f88"}, "real-madrid/bellingham.webp": {"bounds": {"x": 46, "y": 15, "w": 291, "h": 354}, "version": "7a7bb9b2678a"}, "real-madrid/mbappe.webp": {"bounds": {"x": 37, "y": 15, "w": 310, "h": 354}, "version": "8e19273efd82"}, "rizespor/ali-sowe.webp": {"bounds": {"x": 42, "y": 15, "w": 300, "h": 354}, "version": "835a7c37ce84"}, "rizespor/qazim-laci.webp": {"bounds": {"x": 46, "y": 15, "w": 292, "h": 354}, "version": "cec37c1274f6"}, "rizespor/taha-sahin.webp": {"bounds": {"x": 43, "y": 15, "w": 298, "h": 354}, "version": "a00a2bae2814"}, "trabzonspor/ernest-muci.webp": {"bounds": {"x": 56, "y": 15, "w": 271, "h": 354}, "version": "d374b00b0a2e"}, "trabzonspor/richarlison.webp": {"bounds": {"x": 51, "y": 15, "w": 282, "h": 354}, "version": "a9e8874164cf"}, "trabzonspor/salah.webp": {"bounds": {"x": 49, "y": 15, "w": 285, "h": 354}, "version": "e31e2edc9446"}}
+const newPortraits=[{"club":0,"name":"Abdülkerim","path":"galatasaray/abdulkerim.webp"},{"club":0,"name":"Deniz Gül","path":"galatasaray/deniz-gul.webp"},{"club":0,"name":"Barış Alper","path":"galatasaray/baris-alper.webp"},{"club":0,"name":"Leroy Sané","path":"galatasaray/leroy-sane.webp"},{"club":0,"name":"Osimhen","path":"galatasaray/osimhen.webp"},{"club":0,"name":"Rafa Leao","path":"galatasaray/rafa-leao.webp"},{"club":0,"name":"Alexey Batrakov","path":"galatasaray/alexey-batrakov.webp"},{"club":1,"name":"Marco Asensio","path":"fenerbahce/marco-asensio.webp"},{"club":1,"name":"Škriniar","path":"fenerbahce/skriniar.webp"},{"club":1,"name":"Jayden Oosterwolde","path":"fenerbahce/jayden-oosterwolde.webp"},{"club":1,"name":"Mason Greenwood","path":"fenerbahce/mason-greenwood.webp"},{"club":1,"name":"Oğuz Aydın","path":"fenerbahce/oguz-aydin.webp"},{"club":1,"name":"Archie Brown","path":"fenerbahce/archie-brown.webp"},{"club":2,"name":"Amir Murillo","path":"besiktas/amir-murillo.webp"},{"club":2,"name":"Olaitan","path":"besiktas/olaitan.webp"},{"club":2,"name":"İlhan Fakılı","path":"besiktas/ilhan-fakili.webp"},{"club":2,"name":"Nübel","path":"besiktas/nubel.webp"},{"club":2,"name":"Trossard","path":"besiktas/trossard.webp"},{"club":2,"name":"Vlahovic","path":"besiktas/vlahovic.webp"},{"club":2,"name":"Orkun Kökçü","path":"besiktas/orkun-kokcu.webp"},{"club":3,"name":"Salah","path":"trabzonspor/salah.webp"},{"club":3,"name":"Richarlison","path":"trabzonspor/richarlison.webp"},{"club":3,"name":"Ernest Muci","path":"trabzonspor/ernest-muci.webp"},{"club":4,"name":"Eren Tozlu","path":"erzurumspor/eren-tozlu.webp"},{"club":4,"name":"Mustafa Fettahoğlu","path":"erzurumspor/mustafa-fettahoglu.webp"},{"club":4,"name":"Miguel Cardoso","path":"erzurumspor/miguel-cardoso.webp"},{"club":5,"name":"Gift Orban","path":"diyarbakir/gift-orban.webp"},{"club":5,"name":"Dia Saba","path":"diyarbakir/dia-saba.webp"},{"club":5,"name":"Alban Lafont","path":"diyarbakir/alban-lafont.webp"},{"club":6,"name":"Cengiz Ünder","path":"corum-fk/cengiz-under.webp"},{"club":6,"name":"Çağlar Söyüncü","path":"corum-fk/caglar-soyuncu.webp"},{"club":6,"name":"Moukoko","path":"corum-fk/moukoko.webp"},{"club":7,"name":"Arda Güler","path":"real-madrid/arda-guler.webp"},{"club":7,"name":"Mbappé","path":"real-madrid/mbappe.webp"},{"club":7,"name":"Bellingham","path":"real-madrid/bellingham.webp"},{"club":8,"name":"Raphinha","path":"barcelona/raphinha.webp"},{"club":8,"name":"Yamal","path":"barcelona/yamal.webp"},{"club":8,"name":"Pedri","path":"barcelona/pedri.webp"},{"club":9,"name":"Qazım Laci","path":"rizespor/qazim-laci.webp"},{"club":9,"name":"Ali Sowe","path":"rizespor/ali-sowe.webp"},{"club":9,"name":"Taha Şahin","path":"rizespor/taha-sahin.webp"},{"club":10,"name":"Olise","path":"diger/olise.webp"},{"club":10,"name":"Kimmich","path":"diger/kimmich.webp"},{"club":10,"name":"Ronaldo","path":"diger/ronaldo.webp"},{"club":10,"name":"Messi","path":"diger/messi.webp"},{"club":10,"name":"Neymar","path":"diger/neymar.webp"},{"club":10,"name":"Matheus Cunha","path":"diger/matheus-cunha.webp"}]
+for(let team=0;team<names.length;team++){
+ names[team].forEach((name,k)=>{
+  const entry=newPortraits.find(r=>r.club===team&&r.name===name)
+  if(!entry)throw Error('Portre bulunamadı: '+name)
+  const meta=portraitMetadata[entry.path];const image=new Image();image.src='oyuncular/optimize-portreler/'+entry.path+'?v='+meta.version
+  portraits[team][k]={image,column:0,count:1,bounds:meta.bounds}
+ })
+}

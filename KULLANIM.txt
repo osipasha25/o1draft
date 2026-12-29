@@ -1,0 +1,43 @@
+O1 Draft
+
+Baslat.cmd dosyasına çift tıkla. Node.js kurulu olmalı. Sunucu açılınca tarayıcıda ana menü gelir. Oynarken terminali açık bırak. Kapatmak için Ctrl + C kullan.
+
+Tek başına oynarken index.html dosyasını da doğrudan açabilirsin. İnternet gerekmez.
+
+Çevrimiçi oyun
+Sunucunun gösterdiği yerel ağ adresini kullan. Apex Parkur’da Çevrimiçi seçeneği ortak APEX odasına katılır. Satranç ve Kafa Arenası’nda Özel oda kur ile oda aç, kodu diğer oyuncuya ver. Her iki oyuncu aynı O1 Draft sunucusuna bağlanmalı.
+
+Yönetici
+Shift ve 8 tuşlarına birlikte bas. Panelde o an açık olan parkur, satranç ve futbol odalarının kodları ve oyuncu sayıları görünür.
+
+
+Parkur
+Önce 1–16 karakterlik bir takma ad gir. Bu ad diğer oyunculara görünür. Gerçek adını kullanman gerekmez.
+Esc ile molaya geç, Ana menüye dön ile oyun seçimine dön. İki oyunda da M veya ses düğmesi ile sesi değiştir.
+Grafik seçenekleri pattis, Orta ve Yüksek. Tarayıcı belirgin bir harici ekran kartı bildirmezse pattis seçilir. Bu modda şehir çizilmez, görüş ve çizim çözünürlüğü azalır. FPS uzun süre düşük kalırsa çözünürlük biraz daha düşer. Girişte veya molada kaliteyi değiştirebilirsin.
+
+14 harita içinde Asansör Kuleleri’nde platformun yükselmesini bekle. Akıntı Bantları’nda turuncu oklar yana taşır. Ay Sıçrayışı’nda gezegen işareti düşük yerçekimiyle otomatik sıçratır. Yatay lazer yükselince eğil veya alçalınca üzerinden atla. Dikey lazeri yanından geç.
+WASD veya ok tuşlarıyla hareket et. Fareyle bak, Q ve E ile dön. Boşluk tuşunu basılı tutarsan her inişte zıplarsın. Shift ile eğil, ileri koşarken Shift ile kay. R son kayıt noktasına döner.
+İleri oklar hız verir, yaylı blok yukarı fırlatır, kar tanesi kaygan buzu gösterir. Ünlemli blok kırmızıya dönerken süren azalır. Işıklı kapıların altındaki platforma inerek ilerlemeni kaydet. Altın bitiş platformuna inerek turu bitir.
+
+
+Bütün rotalarda altı kayıt noktası var. Sarkaç Geçidi’nde ağırlığın uzaklaşmasını bekle. Daralan Kapılar’da ortadan geç. Fırtına Hattı’nda ışık çizgileri rüzgârın yönünü gösterir. Ters yöne hareket ederek dengeni koru.
+
+Kafa Arenası
+Bota karşı veya aynı klavyede iki kişi oynayabilirsin. Önce her iki takımı, ardından futbolcuları seç. Kadro metinleri oyun için belirlenmiş özel listelerdir. Futbolcu kartındaki hız, sıçrama veya şut etiketi oyun içindeki güçlü yönü gösterir.
+1. oyuncu A ve D ile koşar, W ile zıplar ve Boşluk ile şut çeker.
+2. oyuncu sol ve sağ oklarla koşar, yukarı okla zıplar ve Enter ile şut çeker.
+Maç 90 saniye sürer. Esc ile mola ver, M ile sesi değiştir. Maç sonunda rövanş oynayabilir veya takımları değiştirebilirsin.
+
+Kim Milyoner Olmak İster?
+13 soruluk ödül ağacında 5.000.000 ₺ büyük ödüle ulaşmaya çalış. 2. soruda (5.000 ₺) ve 7. soruda (50.000 ₺) garanti barajı bulunur. İlk 2 soruda 15 saniye, 3–7. sorularda 45 saniye süren vardır; 8. sorudan itibaren süre sınırı kalkar ve Çift Cevap jokeri açılır.
+50:50, Seyirciye Sorma, Telefon ve Çift Cevap jokerlerini kullanabilir, ilk sorudan sonra dilediğin zaman o ana kadar kazandığın ödülle çekilebilirsin. A/B/C/D veya 1–4 tuşlarıyla şık seçebilir, Enter ile onaylayabilir, M ile sesi açıp kapatabilirsin.
+
+Satranç
+Bir taşa, ardından hedef kareye tıkla. Piyon terfisi için taşı önceden seç. Bot, aynı cihaz ve özel oda modları ana ekrandan açılır.
+
+FUT Draft
+Takım adına ve dizilişe karar ver. Her pozisyon için verilen adaylardan birini seçerek ilk 11’i kur.
+
+Kim Milyoner Olmak İster?
+Sunucu doğru yanıtların ardından konuşma balonuyla tepki verir.

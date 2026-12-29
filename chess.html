@@ -1,0 +1,24 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Satranç • O1 Draft</title><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="chess.css"><link rel="icon" href="o1.png">
+<header><nav><a href="index.html">← O1 Draft</a><strong>Satranç</strong></nav></header>
+<main>
+<form id="setup">
+<h1>Satranç</h1>
+<label>Oyuncu adı<input id="nick" maxlength="20" required placeholder="Takma adın"></label>
+<label>Oyun modu<select id="mode"><option value="bot">Bota karşı</option><option value="local">Aynı cihazda iki kişi</option><option value="create">Özel oda kur</option><option value="join">Özel odaya katıl</option></select></label>
+<label hidden id="second">Siyah oyuncunun adı<input id="other" maxlength="20" placeholder="2. oyuncu"></label>
+<label hidden id="room">Oda kodu<input id="code" maxlength="8"></label>
+<button class="primary" id="start">Başlat</button><output id="warning"></output>
+</form>
+<div id="match" hidden>
+<div id="board" aria-label="Satranç tahtası"></div>
+<aside><strong id="names"></strong><div id="turn" aria-live="polite"></div><div id="info"></div>
+<h2>Son hamleler</h2><div id="history"></div>
+<div id="actions">
+<div id="request" hidden><span id="notice"></span><div id="reply"><button id="accept">Kabul et</button><button id="decline">Reddet</button></div></div>
+<button id="offer">Beraberlik iste</button><button id="resign">Terk et</button>
+<button id="new" class="primary" hidden>Yeni maç</button>
+</div></aside></div>
+<dialog id="confirm"><p id="question"></p><button id="yes">Terk et</button><button id="no">Vazgeç</button></dialog>
+</main>
+<script>var exports={}</script><script src="vendor/package/dist/cjs/chess.js"></script><script src="online.js"></script><script src="chess-ui.js"></script><script src="admin.js"></script></html>

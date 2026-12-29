@@ -1,0 +1,107 @@
+<!doctype html><html lang="tr"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kim Milyoner Olmak İster? • O1 Draft</title><link rel="icon" href="o1.png">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="milyoner.css">
+<header><nav>
+ <a href="index.html"><strong><img class="o1-brand" src="o1.png" alt="O1"> Draft</strong></a>
+ <a href="index.html">← Ana menü</a>
+ <button id="withdrawBtn" hidden>Yarışmadan çekil</button>
+ <button id="mute"></button>
+</nav></header>
+<main>
+ <section id="intro" class="panel">
+  <div class="intro-grid">
+   <div class="intro-copy">
+    <b>★ &nbsp; BİLGİ YARIŞMASI</b>
+    <h1>Kim Milyoner<br>Olmak İster?</h1>
+    <p>13 soruluk büyük ödül yolculuğu! İki barajı aş, dört jokerini stratejik kullan ve 5.000.000 ₺’lik büyük ödüle ulaş.</p>
+    <div class="stats-row">
+     <div class="stat"><span>Rekor Ödül</span><strong id="bestPrize">0 ₺</strong></div>
+     <div class="stat"><span>Oynanan</span><strong id="gamesPlayed">0</strong></div>
+     <div class="stat"><span>Doğru Cevap</span><strong id="totalCorrect">0</strong></div>
+    </div>
+    <div class="intro-actions">
+     <button class="play" id="startBtn">▶ &nbsp; Yarışmaya Başla</button>
+     <label class="toggle"><input type="checkbox" id="confirmMode" checked><span>"Son kararım" onayı iste</span></label>
+    </div>
+   </div>
+   <div class="intro-rules">
+    <h3>Yarışma Kuralları</h3>
+    <ul>
+     <li><span>★</span><div><strong>13 Soru · 5.000.000 ₺</strong><small>2. soruda 5.000 ₺ ve 7. soruda 50.000 ₺ garanti barajı bulunur.</small></div></li>
+     <li><span>⏱</span><div><strong>Kademeli Süre</strong><small>1–2. soruda 15 sn, 3–7. soruda 45 sn; 8. sorudan itibaren süre sınırı kalkar.</small></div></li>
+     <li><span>✦</span><div><strong>4 Joker Hakkı</strong><small>%50, Seyirciye Sorma, Telefon ve 7. soruyu geçince açılan Çift Cevap jokeri.</small></div></li>
+     <li><span>⌨</span><div><strong>Klavye Desteği</strong><small>A / B / C / D ile şık seç, Enter ile onayla, M ile sesi açıp kapat.</small></div></li>
+    </ul>
+   </div>
+  </div>
+ </section>
+
+ <section id="stage" hidden>
+  <div class="arena-col">
+   <div class="hud">
+    <div class="hud-left">
+     <span class="pill" id="qCounter">Soru 1 / 13</span>
+     <span class="pill cat" id="qCat">Genel Kültür</span>
+     <span class="pill prize-now" id="qPrize">2.000 ₺</span>
+    </div>
+    <div class="timer-wrap" id="timerWrap" aria-label="Kalan süre">
+     <svg viewBox="0 0 56 56"><circle class="track" cx="28" cy="28" r="23"></circle><circle class="ring" id="timerRing" cx="28" cy="28" r="23"></circle></svg>
+     <span id="timerText">15</span>
+    </div>
+   </div>
+
+   <div class="lifelines" aria-label="Joker hakları">
+    <button class="joker" id="j50" title="İki yanlış şıkkı eler"><b>50:50</b><small>Yarı Yarıya</small></button>
+    <button class="joker" id="jAud" title="Stüdyodaki seyircinin oylarını gör"><b>📊</b><small>Seyirci</small></button>
+    <button class="joker" id="jPhone" title="Uzman bir arkadaşını ara"><b>📞</b><small>Telefon</small></button>
+    <button class="joker locked" id="jDouble" title="7. soruyu geçince açılır"><b>2×</b><small>Çift Cevap</small></button>
+   </div>
+
+   <div id="doubleBanner" class="banner" hidden>✦ Çift Cevap Jokeri Aktif — İlk tahminin yanlış çıkarsa bir hakkın daha var!</div>
+
+   <div class="quiz-host"><img src="quiz-host.png" alt="Yarışma sunucusu"><p id="hostBubble" aria-live="polite">Yarışmaya hoş geldin!</p></div><div class="q-shell">
+    <div class="q-box">
+     <p id="qText">Soru yükleniyor...</p>
+    </div>
+   </div>
+
+   <div class="answers" id="answers"></div>
+
+   <div class="action-bar" id="actionBar">
+    <div id="confirmBox" class="confirm-box" hidden>
+     <span id="confirmLabel">Son kararınız mı?</span>
+     <div>
+      <button class="btn-sec" id="cancelChoice">Vazgeç</button>
+      <button class="play" id="lockChoice">Son Kararım ✓</button>
+     </div>
+    </div>
+    <div id="feedbackBox" class="feedback-box" hidden>
+     <div>
+      <strong id="fbTitle">Doğru!</strong>
+      <p id="fbExp"></p>
+     </div>
+     <button class="play" id="nextBtn">Sonraki Soru →</button>
+    </div>
+    <div id="idleHint" class="idle-hint">Bir şık seç (A–D) veya sağdaki jokerlerini kullan.</div>
+   </div>
+  </div>
+
+  <aside class="ladder-col" aria-label="Ödül ağacı">
+   <div class="ladder-head">
+    <span>ÖDÜL AĞACI</span>
+    <b id="guaranteedTag">Garanti: 0 ₺</b>
+   </div>
+   <ol id="ladder"></ol>
+  </aside>
+ </section>
+
+ <div class="modal" id="modal" hidden>
+  <div class="modal-card" id="modalCard"></div>
+ </div>
+ <canvas id="confetti" hidden></canvas>
+</main>
+<script src="fx.js"></script>
+<script src="milyoner-questions.js"></script>
+<script src="milyoner.js"></script>
+<script src="admin.js"></script></html>
