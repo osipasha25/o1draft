@@ -1,0 +1,16 @@
+*{box-sizing:border-box}body{margin:0;overflow:hidden;font:16px 'Segoe UI',sans-serif;color:white;background:#080f23}canvas{display:block}#overlay{position:absolute;inset:0;background:#030c20a1;display:grid;place-items:center;overflow:auto;backdrop-filter:blur(5px)}[hidden]{display:none!important}main{width:min(94vw,580px);padding:32px;border:1px solid #ffffff2b;background:#10192ef5;box-shadow:0 22px 100px #05081177;border-radius:26px}h1{font-size:38px;letter-spacing:-1px;margin:20px 0 5px}a,p{color:#b9c9df;line-height:1.65;font-size:14px;text-decoration:none}p:last-child{margin-bottom:0}button,input,select{border-radius:11px;border:0;color:white;background:#263755;padding:13px;font:bold 15px 'Segoe UI';cursor:pointer}button:hover,button.active,#resume,#solo{background:#bcff54;color:#10192e}#solo:hover,#resume:hover{background:white}#modes,#choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}#choices button{text-align:left;font-size:14px}#settings,#online,#hud{display:flex;align-items:center;gap:10px;flex-wrap:wrap}#settings{margin-top:20px;justify-content:space-between}select{padding:8px;margin-left:6px}input{width:130px;text-transform:uppercase}#hud,#aim,#toast,#meter{position:absolute;pointer-events:none;text-shadow:0 2px 5px #000}#hud{left:16px;top:16px;font-weight:650;font-size:14px}span,#toast{padding:10px 15px;border-radius:12px;background:#081328dd}span:empty,#toast:empty{display:none}#aim,#toast,#meter{left:50%;transform:translate(-50%,-50%);top:50%;font-size:22px}#toast{top:26%;font-size:18px;font-weight:bold}#meter{top:64%;background:#18091d;width:200px;border-radius:10px}em{display:block;border-radius:10px}#meter.on{padding:4px}#meter.on em{height:9px}#message{color:#baff62}
+
+.topline,#profile,#quality{display:flex;gap:14px;align-items:center;justify-content:space-between;margin-bottom:14px}
+#exit,#mute{border-radius:10px;font-weight:650;padding:10px 14px;color:#edffcf;background:#283851;font-size:14px}
+#exit:hover,#mute:hover{background:#405875}
+#nick,#gfx{width:60%;padding:11px;text-transform:none;margin:0}
+#nick{cursor:text}
+#nick:focus,#gfx:focus{outline:2px solid #bcff54}
+#nick::placeholder{color:#adbfd5}
+#message:empty{display:none}
+#quality{margin-bottom:22px}
+#choices{max-height:40vh;overflow:auto}
+#resume{width:100%}
+#hud{font-variant-numeric:tabular-nums}
+#overlay{background:linear-gradient(115deg,#06091dc9,#21113880)}
+canvas{width:100vw;height:100vh}
