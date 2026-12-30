@@ -3,48 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>O1 Draft</title>
+  <title>O1 Draft · Oyunlar</title>
   <link rel="icon" href="o1.png">
-  <link rel="stylesheet" href="lobby.css">
+  <link rel="stylesheet" href="lobby.css?v=3">
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="index.html" aria-label="O1 Draft ana sayfa"><img src="o1.png" width="32" height="32" alt="">Draft</a>
-    <nav aria-label="Ana menü"><a href="#oyunlar" aria-current="page">Oyunlar</a></nav>
+    <a class="brand" href="./" aria-label="O1 Draft ana sayfa"><img src="o1.png" width="34" height="34" alt="">Draft</a>
   </header>
-  <main id="oyunlar">
+  <main>
     <h1>Oyunlar</h1>
-    <div class="opening">
-      <section class="feature" aria-labelledby="feature-title">
-        <img class="feature-cover" src="arena.png" alt="" fetchpriority="high">
-        <div class="feature-content">
-          <h2 id="feature-title">Kafa<br>Arenası</h2>
-          <p>Bot · Aynı klavye · Özel oda</p>
-          <a class="play" href="arena.html"><span aria-hidden="true">▶</span> Oyna</a>
-        </div>
-      </section>
-      <section class="friends" aria-labelledby="friends-title">
-        <h2 id="friends-title">Arkadaşlarla oyna</h2>
-        <a class="shortcut" href="ciz-bul.html">
-          <img src="drawing-cover.webp" alt="">
-          <div><h3>Çiz Bul</h3><p>Çizim ve tahmin</p></div>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a class="shortcut" href="chess.html">
-          <img src="chess-cover.webp" alt="">
-          <div><h3>Satranç</h3><p>Bot · Aynı cihaz · Özel oda</p></div>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </section>
-    </div>
-    <section class="collection" aria-labelledby="collection-title">
-      <h2 id="collection-title">Diğer oyunlar</h2>
-      <div class="library">
-        <a class="card" href="parkur/index.html"><img src="apex.png" alt=""><div><h3>Parkur</h3><p>Tek oyuncu · Çevrimiçi</p></div><span aria-hidden="true">↗</span></a>
-        <a class="card" href="futdraft/draft.html"><img src="draft-cover.webp" alt=""><div><h3>O1 Draft</h3><p>Kadro kurma · Turnuva · Özel oda</p></div><span aria-hidden="true">↗</span></a>
-        <a class="card" href="milyoner.html"><img src="milyoner.jpg" alt=""><div><h3>Kim Milyoner Olmak İster?</h3><p>Bilgi yarışması · Tek oyuncu</p></div><span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
+    <ul class="library" aria-label="Oyun kütüphanesi">
+      <li><a class="card" href="parkur/index.html"><img src="apex.png" alt=""><div><h2>Parkur</h2><p>Tek oyuncu · Çevrimiçi</p></div><span aria-hidden="true">↗</span></a></li>
+      <li><a class="card" href="arena.html"><img src="arena.png" alt=""><div><h2>Kafa Arenası</h2><p>Bot · Aynı klavye · Özel oda</p></div><span aria-hidden="true">↗</span></a></li>
+      <li><a class="card" href="ciz-bul.html"><img src="drawing-cover.webp" alt=""><div><h2>Çiz Bul</h2><p>Çizim ve tahmin · Özel oda</p></div><span aria-hidden="true">↗</span></a></li>
+      <li><a class="card" href="chess.html"><img src="chess-cover.webp" alt=""><div><h2>Satranç</h2><p>Bot · Aynı cihaz · Özel oda</p></div><span aria-hidden="true">↗</span></a></li>
+      <li><a class="card" href="futdraft/draft.html"><img src="draft-cover.webp" alt=""><div><h2>O1 Draft</h2><p>Kadro kurma · Turnuva · Özel oda</p></div><span aria-hidden="true">↗</span></a></li>
+      <li><a class="card" href="milyoner.html"><img src="milyoner.jpg" alt=""><div><h2>Kim Milyoner Olmak İster?</h2><p>Bilgi yarışması · Tek oyuncu</p></div><span aria-hidden="true">↗</span></a></li>
+    </ul>
   </main>
   <script src="admin.js"></script>
 </body>

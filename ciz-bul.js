@@ -1,10 +1,31 @@
 const $=id=>document.getElementById(id)
 const canvas=$('canvas'),ctx=canvas.getContext('2d')
 let state=null,active=false,point=null,pending=[],revision=-1,cursor=0,eraser=false
-$('code').value=new URLSearchParams(location.search).get('room')||''
+const invite=(new URLSearchParams(location.search).get('room')||'').trim().toUpperCase()
+let entryMode='create'
+function setEntryMode(mode){
+ entryMode=mode
+ const joining=mode==='join'
+ $('create-mode').setAttribute('aria-pressed',!joining)
+ $('join-mode').setAttribute('aria-pressed',joining)
+ $('room-code-field').hidden=!joining
+ $('code').required=joining
+ $('submit').textContent=joining?'Odaya katıl':'Oda kur'
+ $('entry-status').textContent=''
+}
+try{$('name').value=localStorage.getItem('cizBulNickname')||''}catch{}
+$('create-mode').onclick=()=>setEntryMode('create')
+$('join-mode').onclick=()=>setEntryMode('join')
+if(/^[A-F0-9]{6}$/.test(invite)){
+ $('code').value=invite
+ setEntryMode('join')
+}
 async function send(data){
  if(location.protocol==='file:')throw Error('Çevrimiçi oyun için Baslat.cmd ile O1 Draft sunucusunu aç.')
  const response=await fetch('/draw',{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(5000),body:JSON.stringify(data)})
+ if(!response.headers.get('content-type')?.includes('application/json')){
+  throw Error('Oda sunucusuna ulaşılamıyor. Çiz Bul çevrimiçi sunucu gerektiriyor.')
+ }
  const result=await response.json()
  if(!response.ok||result.error)throw Error(result.error||'Bağlantı kurulamadı.')
  return result
@@ -48,19 +69,32 @@ async function poll(){
 $('entry').onsubmit=async event=>{
  event.preventDefault()
  if(active)return
+ const name=$('name').value.trim()
+ if(!name){$('entry-status').textContent='Oyuncu adını gir.';$('name').focus();return}
  active=true
+ $('submit').disabled=true
+ $('entry-status').textContent='Odaya bağlanıyor…'
  try{
-  const action=event.submitter?.id==='join'?'join':'create'
-  if(action==='join'&&!$('code').value.trim())throw Error('Oda kodunu gir.')
-  render(await send({action,name:$('name').value,code:$('code').value,revision,cursor}))
-  $('entry').hidden=true;$('game').hidden=false;$('status').textContent=''
-  poll()
- }catch(e){$('status').textContent=e.message}
- finally{active=false}
+  await sendAndEnter(name)
+ }catch(e){
+  $('entry-status').textContent=e.message
+ }finally{
+  active=false
+  $('submit').disabled=false
+ }
+}
+async function sendAndEnter(name){
+ const code=$('code').value.trim().toUpperCase()
+ render(await send({action:entryMode,name,code,revision,cursor}))
+ try{localStorage.setItem('cizBulNickname',name)}catch{}
+ $('welcome').hidden=true
+ $('game').hidden=false
+ $('status').textContent=''
+ poll()
 }
 $('next').onclick=()=>{command={action:'start'};$('feedback').textContent=''}
 $('clear').onclick=()=>{pending=[];command={action:'clear'}}
-$('eraser').onclick=()=>{eraser=!eraser;$('eraser').textContent=eraser?'Kaleme dön':'Silgi'}
+$('eraser').onclick=()=>{eraser=!eraser;$('eraser').textContent=eraser?'Kaleme dön':'Silgi';$('eraser').setAttribute('aria-pressed',eraser)}
 $('guess-form').onsubmit=e=>{e.preventDefault();command={action:'guess',guess:$('guess').value};$('guess').value=''}
 $('share').onclick=async()=>{
  const url=new URL(location.href)
