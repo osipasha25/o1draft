@@ -7,11 +7,12 @@ const teamGroups=[
 ]
 const teamGroup=[0,0]
 let netMode=false,net=null,remoteKeys=new Set()
+bindTouchKeys($('arena-touch'),()=>state==='live',(key,down)=>down?pressed.add(key):pressed.delete(key))
 let bot=true,phase=0,state='menu',players=[],ball,score,seconds,freeze,banner,elapsed,shake,serve,thinking,target,particles=[],trail=[],netShake=[0,0],postCool=0
 
 function menu(){
  state='menu';pressed.clear()
- $('match').hidden=$('pause').hidden=true;$('setup').hidden=false
+ $('match').hidden=$('pause').hidden=$('arena-touch').hidden=true;$('setup').hidden=false
  $('bot').classList.toggle('on',bot);$('duo').classList.toggle('on',!bot)
  $('net').classList.toggle('on',netMode)
  $('duo').classList.toggle('on',!netMode&&!bot)
@@ -70,9 +71,9 @@ $('again').onclick=()=>{if(state==='ended'){if(net){$('change').click();return}s
 function pause(){
  if(net){pressed.clear();return}
  if(state!=='live')return
- state='pause';pressed.clear();$('result').textContent='Mola';$('again').textContent='Devam et';$('dialog').hidden=false
+ state='pause';pressed.clear();$('arena-touch').hidden=true;$('result').textContent='Mola';$('again').textContent='Devam et';$('dialog').hidden=false
 }
-function resume(){state='live';$('dialog').hidden=true;pressed.clear();last=performance.now()}
+function resume(){state='live';$('arena-touch').hidden=false;$('dialog').hidden=true;pressed.clear();last=performance.now()}
 onblur=pause
 onkeydown=e=>{
  if(state==='menu')return
@@ -119,7 +120,12 @@ async function loadMatch(){
 }
 
 function start(){
- document.activeElement.blur();$('setup').hidden=true;$('match').hidden=false;$('pause').hidden=Boolean(net)
+ document.activeElement.blur();$('setup').hidden=true;$('match').hidden=false
+ $('arena-touch').hidden=false
+ $('left-touch').hidden=Boolean(net?.side)
+ $('right-touch').hidden=net?net.side!==1:bot
+ window.scrollTo(0,0)
+ $('pause').hidden=Boolean(net)
  score=[0,0];elapsed=0;seconds=90;shake=0;particles=[];trail=[];netShake=[0,0];serve=Math.random()<.5?1:-1
  freeze=1.15;banner='Başlama vuruşu';kickoff();resume();fx(810,1230,.26)
 }
@@ -260,7 +266,7 @@ function step(dt){
 
  seconds=Math.max(0,seconds-dt)
  if(!seconds){
-  state='ended';pressed.clear();$('dialog').hidden=false;$('pause').hidden=true
+  state='ended';$('arena-touch').hidden=true;pressed.clear();$('dialog').hidden=false;$('pause').hidden=true
   $('result').textContent=score.join(' – ')+'  ·  '+(score[0]===score[1]?'Berabere':score[0]>score[1]?'1. oyuncu kazandı':bot?'Bot kazandı':'2. oyuncu kazandı')
   $('again').textContent='Rövanş';fx(1200,520,.4);return
  }
@@ -616,7 +622,7 @@ async function duel(action){
  const s=reply.state
  ;({players,ball,seconds,score,freeze,banner,elapsed,shake}=s)
  if(s.state==='ended'){
- state='ended';draw();$('dialog').hidden=false;$('result').textContent=score.join(' – ');$('again').hidden=true
+ state='ended';$('arena-touch').hidden=true;draw();$('dialog').hidden=false;$('result').textContent=score.join(' – ');$('again').hidden=true
  }else {state='live';$('dialog').hidden=true}
  }
  }catch(e){if(net===session)$('net-status').textContent=e.message}

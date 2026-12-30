@@ -1,8 +1,16 @@
-<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Parkur • O1 Draft</title><link rel="icon" href="../o1.png"><link rel="stylesheet" href="style.css">
+<!doctype html><html lang="tr" class="page-parkur"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Parkur • O1 Draft</title><link rel="icon" href="../o1.png"><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../mobile.css">
 <body class="theme-cyber">
 <div id="hud"><span id="zone"></span><span id="stats"></span><span id="roomInfo"></span></div>
 <div id="aim">+</div><div id="toast"></div><div id="meter"><em></em></div>
-<div id="overlay"><main>
+<div id="parkur-touch" class="touch-controls" hidden>
+ <button id="touch-pause" type="button" aria-label="Oyun menüsünü aç">Mola</button>
+ <div class="directions" aria-label="Hareket">
+  <button type="button" data-key="KeyW" aria-label="İleri">↑</button><button type="button" data-key="KeyA" aria-label="Sola git">←</button>
+  <button type="button" data-key="KeyS" aria-label="Geri">↓</button><button type="button" data-key="KeyD" aria-label="Sağa git">→</button>
+ </div>
+ <div class="parkur-actions"><button type="button" data-key="ShiftLeft">Kay</button><button type="button" data-key="Space">Zıpla</button></div>
+</div><div id="overlay"><main>
 <div class="topline"><a id="exit" href="../index.html">← Ana menüye dön</a><button id="mute" title="M ile sesi değiştir"></button></div><h1 id="title">Parkur</h1>
 <p id="message"></p>
 <div id="profile"><label for="nick">Oyuncu adı</label><input required id="nick" maxlength="16" placeholder="Takma adını gir" autocomplete="off"></div>
@@ -12,7 +20,7 @@
 <div id="choices" hidden></div><button id="resume" hidden>Devam et</button>
 <div id="settings"><label>Tema <select id="theme"><option value="cyber">Neon Siber</option><option value="day">Gündüz Parkı</option><option value="sunset">Gün Batımı</option></select></label>
 <button id="back" hidden>Mod seçimi</button></div>
-<p>WASD / Oklar · Fare / Q E ile dön · Boşluk ile zıpla<br>Koşarken Shift ile kay · R ile geri dön · Esc ile menü · M ile ses</p>
-</main></div>
-<script src="three.min.js"></script><script src="../fx.js"></script><script src="art.js"></script><script src="maps.js"></script><script src="sky.js"></script><script src="effects.js"></script><script src="game.js"></script><script src="room.js"></script><script src="../admin.js"></script></body></html>
+<p class="desktop-help">WASD / Oklar · Fare / Q E ile dön · Boşluk ile zıpla<br>Koşarken Shift ile kay · R ile geri dön · Esc ile menü · M ile ses</p>
+<p class="touch-help">Oklarla ilerle. Etrafa bakmak için oyun alanında parmağını sürükle.</p></main></div>
+<script src="../touch-input.js"></script><script src="three.min.js"></script><script src="../fx.js"></script><script src="art.js"></script><script src="maps.js"></script><script src="sky.js"></script><script src="effects.js?v=mobile"></script><script src="game.js?v=mobile"></script><script src="room.js"></script><script src="../admin.js"></script></body></html>
 

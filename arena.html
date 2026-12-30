@@ -1,6 +1,7 @@
-<!doctype html><html lang="tr"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="tr" class="page-arena"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kafa Arenası • O1 Draft</title><link rel="icon" href="o1.png"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="arena.css">
-<header><nav><a href="index.html"><strong><img class="o1-brand" src="o1.png" alt="O1"> Draft</strong></a><a href="index.html">← Ana menü</a><button id="pause" hidden>Mola · Esc</button><button id="mute"></button></nav></header>
+<link rel="stylesheet" href="mobile.css">
+<header><nav><a href="index.html"><strong><img class="o1-brand" src="o1.png" alt="O1"> Draft</strong></a><a href="index.html">← Ana menü</a><button id="pause" hidden>Mola</button><button id="mute"></button></nav></header>
 <main>
 <div id="setup">
 <div class="intro"><div><b>01 / 02</b><h1>Kafa Arenası</h1><p id="hint">Maç modunu ve iki takımı seç.</p></div>
@@ -12,5 +13,14 @@
 <canvas id="field" width="1200" height="630"></canvas>
 <div id="dialog" hidden><div><h2 id="result"></h2><button class="play" id="again">Devam et</button><button id="change">Takımları değiştir</button></div></div>
 </div>
-<div id="keys"></div></main>
-<script src="fx.js"></script><script src="footballers.js"></script><script src="online.js"></script><script src="arena.js"></script><script src="admin.js"></script></html>
+<div id="arena-touch" class="touch-controls" hidden aria-label="Dokunmatik maç kontrolleri">
+ <div class="control-row" id="left-touch" aria-label="Sol oyuncu">
+  <button type="button" data-key="KeyA" aria-label="Sola git">←</button><button type="button" data-key="KeyD" aria-label="Sağa git">→</button>
+  <button type="button" data-key="KeyW">Zıpla</button><button type="button" data-key="Space">Şut</button>
+ </div>
+ <div class="control-row" id="right-touch" aria-label="Sağ oyuncu">
+  <button type="button" data-key="ArrowLeft" aria-label="Sola git">←</button><button type="button" data-key="ArrowRight" aria-label="Sağa git">→</button>
+  <button type="button" data-key="ArrowUp">Zıpla</button><button type="button" data-key="Enter">Şut</button>
+ </div>
+</div><div id="keys"></div></main>
+<script src="touch-input.js"></script><script src="fx.js"></script><script src="footballers.js"></script><script src="online.js"></script><script src="arena.js?v=mobile"></script><script src="admin.js"></script></html>

@@ -1,0 +1,131 @@
+.touch-controls, .touch-help { display: none; }
+.touch-input .desktop-help { display: none; }
+.touch-input .touch-help { display: block; }
+.touch-input .touch-controls button {
+  min-width: 44px;
+  min-height: 44px;
+  color: #f2f8ff;
+  border: 1px solid #7d93ad;
+  background: #192b43ee;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.touch-input .touch-controls button.held { background: #bdff54; color: #152014; }
+.touch-input #arena-touch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 9px auto max(8px, env(safe-area-inset-bottom));
+}
+.touch-input #arena-touch .control-row {
+  display: flex;
+  gap: 6px;
+  width: min(100%, 318px);
+}
+.touch-input #arena-touch .control-row button { flex: 1; }
+.touch-input.page-arena #keys { display: none; }
+.touch-input.page-arena #match { width: min(100%, calc((100dvh - 142px) * 1.9048)); margin-top: 8px; }
+.touch-input.page-arena #dialog > div { padding: 12px; }
+.touch-input.page-arena #dialog h2 { font-size: 20px; }
+.touch-input.page-arena #dialog .play { padding: 8px 12px; }
+.touch-input #parkur-touch {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.touch-input #parkur-touch button { pointer-events: auto; }
+.touch-input #touch-pause {
+  position: absolute;
+  right: max(12px, env(safe-area-inset-right));
+  top: max(10px, env(safe-area-inset-top));
+  padding-inline: 12px;
+}
+.touch-input #parkur-touch .directions {
+  position: absolute;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  left: max(12px, env(safe-area-inset-left));
+  display: grid;
+  grid-template-columns: repeat(3, 47px);
+  grid-template-rows: repeat(2, 47px);
+  gap: 4px;
+}
+.touch-input #parkur-touch .directions button:first-child { grid-column: 2; }
+.touch-input #parkur-touch .directions button:nth-child(2) { grid-area: 2/1; }
+.touch-input #parkur-touch .directions button:nth-child(3) { grid-area: 2/2; }
+.touch-input #parkur-touch .directions button:nth-child(4) { grid-area: 2/3; }
+.touch-input #parkur-touch .parkur-actions {
+  position: absolute;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  right: max(12px, env(safe-area-inset-right));
+  display: flex;
+  gap: 5px;
+}
+.touch-input #parkur-touch .parkur-actions button { padding-inline: 10px; }
+.touch-input.page-parkur canvas { touch-action: none; }
+.touch-input.page-parkur #hud { right: 88px; left: 8px; top: 8px; gap: 4px; }
+.touch-input.page-parkur #hud span { font-size: 11px; padding: 5px 7px; }
+.touch-input.page-parkur #overlay { position: fixed; z-index: 4; }
+@media (max-width: 760px) {
+  .page-arena nav, .page-quiz nav {
+    height: auto;
+    min-height: 52px;
+    gap: 6px 10px;
+    flex-wrap: wrap;
+    padding: 5px 0;
+  }
+  .page-arena nav button, .page-quiz nav button { min-height: 34px; }
+  .page-arena .modes { width: 100%; justify-content: space-between; }
+  .page-arena .modes button, .page-arena .team-groups button { min-height: 42px; }
+  .page-arena .modes button { padding-inline: 8px; }
+  .page-arena .side { padding: 10px; }
+  .page-arena .options { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; }
+  .page-arena .options button { padding-block: 8px; }
+  .page-arena .roster { min-height: 0; }
+  .page-arena #net-code { width: min(100%, 126px); }
+  .page-quiz #stage > *, .page-quiz .q-shell { min-width: 0; }
+  .page-quiz .lifelines { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 4px; }
+  .page-quiz .joker { padding-inline: 3px; min-height: 48px; }
+  .page-quiz .joker small { font-size: 10px; }
+  .page-quiz .quiz-host img { width: 69px; height: 64px; flex: none; }
+  .page-quiz .quiz-host p { padding: 8px 10px; font-size: 13px; }
+  .page-quiz .q-box { padding: 12px !important; }
+  .page-quiz .opt { min-height: 46px; padding: 8px 12px; }
+  .page-quiz .modal-card { max-height: 88dvh; overflow: auto; }
+  .page-chess #setup { margin-top: 18px; }
+  .page-chess #actions button { min-height: 44px; }
+  .page-parkur #overlay { place-items: safe center; padding: 10px 0; }
+  .page-parkur main { padding: 15px; }
+  .page-parkur h1 { font-size: 29px; }
+  .page-parkur #choices { max-height: min(46dvh, 360px); }
+  .page-draft .screen, .page-draft #screen-draft.active { padding: 10px; }
+  .page-draft .topbar { flex-wrap: wrap; gap: 6px; }
+  .page-draft .menu-hero-box, .page-draft .online-shell, .page-draft .match-arena { padding: 12px; }
+  .page-draft .online-card-box input { min-width: 0; }
+  .page-draft .match-stats-strip { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .page-draft .tv-score-box { min-width: 0; padding-inline: 7px; }
+  .page-draft .pitch-slot { width: clamp(44px, 14vw, 70px); height: clamp(64px, 19vw, 91px); }
+  .page-draft .pitch-slot .o1-card { padding: 3px; }
+  .page-draft .pitch-box-top, .page-draft .pitch-box-bot { width: 52%; }
+  .page-draft .modal-backdrop { padding: 7px; }
+  .page-draft .picker-modal, .page-draft .halftime-modal { max-height: 92dvh; overflow: auto; padding: 10px; }
+  .page-draft .picker-cards { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+  .page-draft .pick-option { height: 180px; min-width: 0; }
+  .page-draft .pick-option .o1-card { padding: 5px; }
+  .page-draft .pick-option .card-ovr { font-size: 1.18rem; }
+  .page-draft .pick-option .card-name { font-size: .71rem; }
+  .page-draft .pick-stats { font-size: .58rem; gap: 2px; }
+  .page-draft .live-stage-wrap { padding: 6px; }
+  .page-draft .live-pitch { height: clamp(180px, 54vw, 330px); }
+}
+@media (pointer: coarse) {
+  .page-drawing .room button, .page-drawing #tools button, .page-drawing #tools select { min-height: 44px; }
+  .page-quiz .opt-wrap:hover:not(.disabled), .page-draft .pick-option:hover { transform: none; }
+}

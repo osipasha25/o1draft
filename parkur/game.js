@@ -65,7 +65,7 @@ function reset(death){
  }
 }
 function panel(mode,title,msg=''){
- document.getElementById('resume').textContent='Devam et';screen=mode;playing=false;keys.clear()
+ document.getElementById('resume').textContent='Devam et';screen=mode;playing=false;keys.clear();$('parkur-touch').hidden=true;touchLook=null
  if(document.pointerLockElement)document.exitPointerLock()
  $('overlay').hidden=false;$('title').textContent=title;$('message').textContent=msg
  for(const id of ['modes','online','choices','resume','back'])$(id).hidden=true
@@ -86,6 +86,10 @@ function panel(mode,title,msg=''){
 }
 function startRun(){
  fx(340,710)
+ if(touchInput.matches){
+  playing=true;screen='play';$('overlay').hidden=true;$('parkur-touch').hidden=false
+  return
+ }
  try{renderer.domElement.requestPointerLock()?.catch(lockError)}catch{lockError()}
 }
 function lockError(){if(!playing&&screen!=='vote')panel('pause','Oyuna hazır','Fareyi etkinleştirmek için Devam et düğmesine bas.')}
@@ -113,10 +117,39 @@ document.onpointerlockchange=()=>{
  if(document.pointerLockElement===renderer.domElement){
  if(screen==='vote'){document.exitPointerLock();return}
  playing=true;screen='play';$('overlay').hidden=true
- }else if(playing)panel('pause','Mola',room?'Odadaki yarış devam ediyor.':maps[index].name)
+ }else if(playing&&!touchInput.matches)panel('pause','Mola',room?'Odadaki yarış devam ediyor.':maps[index].name)
+}
+function pauseFromTouch(){
+ if(playing)panel('pause','Mola',maps[index].name)
+}
+$('touch-pause').addEventListener('pointerup',event=>{
+ if(event.pointerType==='touch'){event.preventDefault();pauseFromTouch()}
+})
+$('touch-pause').onclick=pauseFromTouch
+bindTouchKeys($('parkur-touch'),()=>playing,(key,down)=>{
+ if(!down){keys.delete(key);return}
+ keys.add(key)
+ if(key==='ShiftLeft'&&ground&&keys.has('KeyW')&&vel.length()>3)slide=.58
+})
+let touchLook=null
+renderer.domElement.addEventListener('pointerdown',event=>{
+ if(!playing||event.pointerType!=='touch'||touchLook)return
+ event.preventDefault()
+ renderer.domElement.setPointerCapture(event.pointerId)
+ touchLook={id:event.pointerId,x:event.clientX,y:event.clientY}
+})
+renderer.domElement.addEventListener('pointermove',event=>{
+ if(!playing||touchLook?.id!==event.pointerId)return
+ yaw-=(event.clientX-touchLook.x)*.005
+ pitch=THREE.MathUtils.clamp(pitch-(event.clientY-touchLook.y)*.005,-1.5,1.5)
+ touchLook.x=event.clientX
+ touchLook.y=event.clientY
+})
+for(const eventName of ['pointerup','pointercancel','lostpointercapture']){
+ renderer.domElement.addEventListener(eventName,event=>{if(touchLook?.id===event.pointerId)touchLook=null})
 }
 onblur=()=>{keys.clear();if(playing)panel('pause','Mola')}
-onmousemove=e=>{if(playing){yaw-=e.movementX*.0022;pitch=THREE.MathUtils.clamp(pitch-e.movementY*.0022,-1.5,1.5)}}
+onmousemove=e=>{if(playing&&!touchInput.matches){yaw-=e.movementX*.0022;pitch=THREE.MathUtils.clamp(pitch-e.movementY*.0022,-1.5,1.5)}}
 onkeydown=e=>{
  if(!playing)return
  if(e.code==='Escape'){panel('pause','Mola',room?'Odadaki yarış devam ediyor.':maps[index].name);return}

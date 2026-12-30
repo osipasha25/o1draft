@@ -87,6 +87,7 @@ function animateSurface(p,t){
 }
 const quality=document.getElementById('gfx')
 function defaultQuality(){
+ if(touchInput.matches)return 'pattis'
  const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info')
  const id=ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):''
  return /GeForce|Quadro|Radeon (RX|Pro)|Arc\(TM\) A/i.test(id)&&!/SwiftShader|llvmpipe|Microsoft Basic/i.test(id)?'medium':'pattis'
