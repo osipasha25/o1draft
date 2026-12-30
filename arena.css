@@ -5,3 +5,5 @@ button.play:hover{background:white;color:#10182b}
 #net-room{margin:0 0 14px}#net-room input{padding:8px;background:#182542;color:white;border:1px solid #798bad;border-radius:6px}#net-room button{padding:7px 11px;color:white;background:#263958;border-radius:6px}
 
 #panels:has(.side[hidden]){grid-template-columns:1fr}.options button{min-width:0;overflow-wrap:anywhere}
+
+.team-groups{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.team-groups button{border:1px solid #455271;border-radius:8px;padding:7px 9px;font-size:13px}.team-groups button.on{border-color:#bcff54;color:#bcff54}

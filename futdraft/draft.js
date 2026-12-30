@@ -4671,15 +4671,7 @@ async function simulateMatch() {
 }
 
 // ==================== SYNCHRONIZED ONLINE ROOM & MATCH SYSTEM (URL ?room=XXXXXX, REFRESH PERSISTENCE, HOST-ONLY START) ====================
-const ONLINE_BROKERS = [
-  'wss://broker.emqx.io:8084/mqtt',
-  'wss://broker.hivemq.com:8884/mqtt',
-  'wss://test.mosquitto.org:8081/mqtt'
-];
 
-let onlineWs = null;
-let onlineBc = null;
-let onlinePingTimer = null;
 let onlineRoomCode = '';
 let onlineRole = null;       // 'host' | 'guest' | null
 let onlinePhase = 'lobby';   // 'lobby' | 'drafting' | 'playing' | 'results'
@@ -4801,49 +4793,36 @@ function copyRoomCode() {
   }).catch(() => {});
 }
 
-function mqttEncodeStr(str) {
-  const b = new TextEncoder().encode(str);
-  const out = new Uint8Array(2 + b.length);
-  out[0] = (b.length >> 8) & 0xff; out[1] = b.length & 0xff;
-  out.set(b, 2); return out;
-}
-function mqttEncodeVarLen(len) {
-  const out = [];
-  do { let d = len % 128; len = Math.floor(len / 128); if (len > 0) d |= 128; out.push(d); } while (len > 0);
-  return new Uint8Array(out);
-}
-function mqttPacket(typeByte, varHeader, payload) {
-  const bodyLen = varHeader.length + payload.length;
-  const rem = mqttEncodeVarLen(bodyLen);
-  const pkt = new Uint8Array(1 + rem.length + bodyLen);
-  pkt[0] = typeByte; pkt.set(rem, 1); pkt.set(varHeader, 1 + rem.length); pkt.set(payload, 1 + rem.length + varHeader.length);
-  return pkt;
-}
-function mqttBuildConnect(clientId) {
-  return mqttPacket(0x10, new Uint8Array([0, 4, 77, 81, 84, 84, 4, 2, 0, 60]), mqttEncodeStr(clientId + '-' + Math.random().toString(36).slice(2, 5)));
-}
-function mqttBuildSubscribe(topic) {
-  const t = mqttEncodeStr(topic);
-  const pl = new Uint8Array(t.length + 1); pl.set(t, 0); pl[t.length] = 0;
-  return mqttPacket(0x82, new Uint8Array([0, 1]), pl);
-}
-function mqttBuildPublish(topic, jsonStr) {
-  return mqttPacket(0x30, mqttEncodeStr(topic), new TextEncoder().encode(jsonStr));
-}
-
 function cleanupOnlineConnections() {
-  if (onlinePingTimer) { clearInterval(onlinePingTimer); onlinePingTimer = null; }
-  if (onlineWs) { try { onlineWs.close(); } catch {} onlineWs = null; }
-  if (onlineBc) { try { onlineBc.close(); } catch {} onlineBc = null; }
+  draftRelayConnection=null;
 }
 
-function broadcastRoomMessage(payloadObj) {
-  const msg = { ...payloadObj, senderId: mySenderId, roomCode: onlineRoomCode };
-  const raw = JSON.stringify(msg);
-  if (onlineBc) { try { onlineBc.postMessage(msg); } catch {} }
-  if (onlineWs && onlineWs.readyState === WebSocket.OPEN && onlineRoomCode) {
-    try { onlineWs.send(mqttBuildPublish('o1football/room/' + onlineRoomCode, raw)); } catch {}
-  }
+let draftRelayConnection=null
+function broadcastRoomMessage(message){
+ if(draftRelayConnection)draftRelayConnection.outbox.push(message)
+}
+function startDraftRelay(code,role,announcePresence){
+ const relay={key:null,cursor:0,outbox:[]}
+ draftRelayConnection=relay
+ async function poll(){
+  if(draftRelayConnection!==relay)return
+  const batch=relay.outbox.slice(0,4)
+  try{
+   const response=await fetch('/draft-room',{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(5000),body:JSON.stringify({code,role,sender:mySenderId,key:relay.key,cursor:relay.cursor,messages:batch})})
+   if(!response.ok)throw Error('O1 Draft sunucusuna ulaşılamadı.')
+   const result=await response.json()
+   if(draftRelayConnection!==relay)return
+   if(result.error)throw Error(result.error)
+   const connected=Boolean(relay.key)
+   relay.key=result.key
+   relay.cursor=result.cursor
+   relay.outbox.splice(0,batch.length)
+   if(!connected){setOnlineStatus('Oda bağlantısı kuruldu.');announcePresence()}
+   result.messages.forEach(handleIncomingOnlineMsg)
+  }catch(e){if(draftRelayConnection===relay)setOnlineStatus(e.message)}
+  if(draftRelayConnection===relay)setTimeout(poll,250)
+ }
+ poll()
 }
 
 function serializePlayerForOnline(p, fallbackPos, idx) {
@@ -5194,90 +5173,7 @@ function connectToRoomChannel(code, role, preserveExistingState = false) {
     }
   };
 
-  if (typeof BroadcastChannel !== 'undefined') {
-    onlineBc = new BroadcastChannel('o1draft-room-' + code);
-    onlineBc.onmessage = e => handleIncomingOnlineMsg(e.data);
-    announcePresence();
-  }
-
-  const topic = 'o1football/room/' + code;
-  let brokerIdx = 0;
-
-  const tryBroker = () => {
-    if (brokerIdx >= ONLINE_BROKERS.length) {
-      const shareUrl = getShareableRoomUrl();
-      setOnlineStatus(`🟡 Yerel sekme senkronizasyonu aktif (Kod: <b>${code}</b> · Link: <span style="color:#fde047;">${shareUrl}</span>).`);
-      return;
-    }
-
-    const url = ONLINE_BROKERS[brokerIdx++];
-    let subscribed = false;
-    let ws;
-    try {
-      ws = new WebSocket(url, 'mqtt');
-    } catch {
-      tryBroker();
-      return;
-    }
-    ws.binaryType = 'arraybuffer';
-    onlineWs = ws;
-
-    const timeout = setTimeout(() => {
-      if (!subscribed) { try { ws.close(); } catch {} tryBroker(); }
-    }, 5000);
-
-    let rxBuf = new Uint8Array(0);
-    ws.onopen = () => ws.send(mqttBuildConnect(mySenderId));
-
-    ws.onmessage = ev => {
-      const chunk = new Uint8Array(ev.data);
-      const merged = new Uint8Array(rxBuf.length + chunk.length);
-      merged.set(rxBuf, 0); merged.set(chunk, rxBuf.length);
-      rxBuf = merged;
-
-      while (rxBuf.length >= 2) {
-        const hdr = rxBuf[0];
-        let mult = 1, remLen = 0, idx = 1, b = 0, incomplete = false;
-        do {
-          if (idx >= rxBuf.length) { incomplete = true; break; }
-          b = rxBuf[idx++]; remLen += (b & 127) * mult; mult *= 128;
-        } while ((b & 128) !== 0);
-        if (incomplete || rxBuf.length < idx + remLen) break;
-
-        const pktBody = rxBuf.slice(idx, idx + remLen);
-        rxBuf = rxBuf.slice(idx + remLen);
-        const pktType = hdr & 0xF0;
-
-        if (pktType === 0x20) {
-          ws.send(mqttBuildSubscribe(topic));
-        } else if (pktType === 0x90) {
-          subscribed = true;
-          clearTimeout(timeout);
-          onlinePingTimer = setInterval(() => {
-            if (ws.readyState === WebSocket.OPEN) ws.send(new Uint8Array([0xC0, 0x00]));
-          }, 25000);
-          const shareUrl = getShareableRoomUrl();
-          if (role === 'host') {
-            setOnlineStatus(`🟢 Oda aktif! Oda linkini veya <b>${code}</b> kodunu arkadaşlarınla paylaş:<br><span style="color:#fde047; font-size:0.78rem;">${shareUrl}</span>`);
-          } else {
-            setOnlineStatus(`🟢 <b>${code}</b> odasına bağlanıldı! Oda kurucusunun başlatması bekleniyor.`);
-          }
-          announcePresence();
-        } else if (pktType === 0x30 && pktBody.length >= 2) {
-          const tLen = (pktBody[0] << 8) | pktBody[1];
-          try {
-            handleIncomingOnlineMsg(JSON.parse(new TextDecoder().decode(pktBody.slice(2 + tLen))));
-          } catch {}
-        }
-      }
-    };
-
-    ws.onerror = () => {
-      if (!subscribed) { clearTimeout(timeout); try { ws.close(); } catch {} tryBroker(); }
-    };
-  };
-
-  tryBroker();
+  startDraftRelay(code,role,announcePresence);
 }
 
 function createOnlineRoom() {
@@ -5340,7 +5236,7 @@ function beginOnlineDraft() {
 }
 
 function isOnlineConnected() {
-  return Boolean(onlineRoomCode) && (Boolean(onlineBc) || (onlineWs && onlineWs.readyState === WebSocket.OPEN));
+  return Boolean(onlineRoomCode && draftRelayConnection?.key);
 }
 
 function sendOnlineTeam() {

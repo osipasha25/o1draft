@@ -1,237 +1,92 @@
 [
   {
-    "club": 0,
-    "name": "Abdülkerim",
-    "path": "galatasaray/abdulkerim.webp"
+    "name": "Julián Álvarez",
+    "club": 16,
+    "forma": "Atlético Madrid",
+    "path": "atletico-madrid/julian-alvarez.webp"
   },
   {
-    "club": 0,
-    "name": "Deniz Gül",
-    "path": "galatasaray/deniz-gul.webp"
+    "name": "Alexander Sørloth",
+    "club": 16,
+    "forma": "Atlético Madrid",
+    "path": "atletico-madrid/alexander-sorloth.webp"
   },
   {
-    "club": 0,
-    "name": "Barış Alper",
-    "path": "galatasaray/baris-alper.webp"
+    "name": "Marcos Llorente",
+    "club": 16,
+    "forma": "Atlético Madrid",
+    "path": "atletico-madrid/marcos-llorente.webp"
   },
   {
-    "club": 0,
-    "name": "Leroy Sané",
-    "path": "galatasaray/leroy-sane.webp"
+    "name": "Georges Mikautadze",
+    "club": 17,
+    "forma": "Villarreal",
+    "path": "villarreal/georges-mikautadze.webp"
   },
   {
-    "club": 0,
-    "name": "Osimhen",
-    "path": "galatasaray/osimhen.webp"
+    "name": "Nicolas Pépé",
+    "club": 17,
+    "forma": "Villarreal",
+    "path": "villarreal/nicolas-pepe.webp"
   },
   {
-    "club": 0,
-    "name": "Rafa Leao",
-    "path": "galatasaray/rafa-leao.webp"
+    "name": "Ilias Akhomach",
+    "club": 17,
+    "forma": "Villarreal",
+    "path": "villarreal/ilias-akhomach.webp"
   },
   {
-    "club": 0,
-    "name": "Alexey Batrakov",
-    "path": "galatasaray/alexey-batrakov.webp"
+    "name": "Pierre-Emerick Aubameyang",
+    "club": 18,
+    "forma": "Deportivo A Coruña",
+    "path": "deportivo-a-coruna/pierre-emerick-aubameyang.webp"
   },
   {
-    "club": 1,
-    "name": "Marco Asensio",
-    "path": "fenerbahce/marco-asensio.webp"
+    "name": "Angeliño",
+    "club": 18,
+    "forma": "Deportivo A Coruña",
+    "path": "deportivo-a-coruna/angelino.webp"
   },
   {
-    "club": 1,
-    "name": "Škriniar",
-    "path": "fenerbahce/skriniar.webp"
+    "name": "Adama Traoré",
+    "club": 18,
+    "forma": "Deportivo A Coruña",
+    "path": "deportivo-a-coruna/adama-traore.webp"
   },
   {
-    "club": 1,
-    "name": "Jayden Oosterwolde",
-    "path": "fenerbahce/jayden-oosterwolde.webp"
+    "name": "Isco",
+    "club": 19,
+    "forma": "Real Betis",
+    "path": "real-betis/isco.webp"
   },
   {
-    "club": 1,
-    "name": "Mason Greenwood",
-    "path": "fenerbahce/mason-greenwood.webp"
+    "name": "Antony",
+    "club": 19,
+    "forma": "Real Betis",
+    "path": "real-betis/antony.webp"
   },
   {
-    "club": 1,
-    "name": "Oğuz Aydın",
-    "path": "fenerbahce/oguz-aydin.webp"
+    "name": "Troy Parrott",
+    "club": 19,
+    "forma": "Real Betis",
+    "path": "real-betis/troy-parrott.webp"
   },
   {
-    "club": 1,
-    "name": "Archie Brown",
-    "path": "fenerbahce/archie-brown.webp"
+    "name": "Enes Ünal",
+    "club": 20,
+    "forma": "Getafe",
+    "path": "getafe/enes-unal.webp"
   },
   {
-    "club": 2,
-    "name": "Amir Murillo",
-    "path": "besiktas/amir-murillo.webp"
+    "name": "Iván Azón",
+    "club": 20,
+    "forma": "Getafe",
+    "path": "getafe/ivan-azon.webp"
   },
   {
-    "club": 2,
-    "name": "Olaitan",
-    "path": "besiktas/olaitan.webp"
-  },
-  {
-    "club": 2,
-    "name": "İlhan Fakılı",
-    "path": "besiktas/ilhan-fakili.webp"
-  },
-  {
-    "club": 2,
-    "name": "Nübel",
-    "path": "besiktas/nubel.webp"
-  },
-  {
-    "club": 2,
-    "name": "Trossard",
-    "path": "besiktas/trossard.webp"
-  },
-  {
-    "club": 2,
-    "name": "Vlahovic",
-    "path": "besiktas/vlahovic.webp"
-  },
-  {
-    "club": 2,
-    "name": "Orkun Kökçü",
-    "path": "besiktas/orkun-kokcu.webp"
-  },
-  {
-    "club": 3,
-    "name": "Salah",
-    "path": "trabzonspor/salah.webp"
-  },
-  {
-    "club": 3,
-    "name": "Richarlison",
-    "path": "trabzonspor/richarlison.webp"
-  },
-  {
-    "club": 3,
-    "name": "Ernest Muci",
-    "path": "trabzonspor/ernest-muci.webp"
-  },
-  {
-    "club": 4,
-    "name": "Eren Tozlu",
-    "path": "erzurumspor/eren-tozlu.webp"
-  },
-  {
-    "club": 4,
-    "name": "Mustafa Fettahoğlu",
-    "path": "erzurumspor/mustafa-fettahoglu.webp"
-  },
-  {
-    "club": 4,
-    "name": "Miguel Cardoso",
-    "path": "erzurumspor/miguel-cardoso.webp"
-  },
-  {
-    "club": 5,
-    "name": "Gift Orban",
-    "path": "diyarbakir/gift-orban.webp"
-  },
-  {
-    "club": 5,
-    "name": "Dia Saba",
-    "path": "diyarbakir/dia-saba.webp"
-  },
-  {
-    "club": 5,
-    "name": "Alban Lafont",
-    "path": "diyarbakir/alban-lafont.webp"
-  },
-  {
-    "club": 6,
-    "name": "Cengiz Ünder",
-    "path": "corum-fk/cengiz-under.webp"
-  },
-  {
-    "club": 6,
-    "name": "Çağlar Söyüncü",
-    "path": "corum-fk/caglar-soyuncu.webp"
-  },
-  {
-    "club": 6,
-    "name": "Moukoko",
-    "path": "corum-fk/moukoko.webp"
-  },
-  {
-    "club": 7,
-    "name": "Arda Güler",
-    "path": "real-madrid/arda-guler.webp"
-  },
-  {
-    "club": 7,
-    "name": "Mbappé",
-    "path": "real-madrid/mbappe.webp"
-  },
-  {
-    "club": 7,
-    "name": "Bellingham",
-    "path": "real-madrid/bellingham.webp"
-  },
-  {
-    "club": 8,
-    "name": "Raphinha",
-    "path": "barcelona/raphinha.webp"
-  },
-  {
-    "club": 8,
-    "name": "Yamal",
-    "path": "barcelona/yamal.webp"
-  },
-  {
-    "club": 8,
-    "name": "Pedri",
-    "path": "barcelona/pedri.webp"
-  },
-  {
-    "club": 9,
-    "name": "Qazım Laci",
-    "path": "rizespor/qazim-laci.webp"
-  },
-  {
-    "club": 9,
-    "name": "Ali Sowe",
-    "path": "rizespor/ali-sowe.webp"
-  },
-  {
-    "club": 9,
-    "name": "Taha Şahin",
-    "path": "rizespor/taha-sahin.webp"
-  },
-  {
-    "club": 10,
-    "name": "Olise",
-    "path": "diger/olise.webp"
-  },
-  {
-    "club": 10,
-    "name": "Kimmich",
-    "path": "diger/kimmich.webp"
-  },
-  {
-    "club": 10,
-    "name": "Ronaldo",
-    "path": "diger/ronaldo.webp"
-  },
-  {
-    "club": 10,
-    "name": "Messi",
-    "path": "diger/messi.webp"
-  },
-  {
-    "club": 10,
-    "name": "Neymar",
-    "path": "diger/neymar.webp"
-  },
-  {
-    "club": 10,
-    "name": "Matheus Cunha",
-    "path": "diger/matheus-cunha.webp"
+    "name": "Dani Carvajal",
+    "club": 20,
+    "forma": "Getafe",
+    "path": "getafe/dani-carvajal.webp"
   }
 ]

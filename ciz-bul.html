@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="tr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Çiz Bul | O1 Draft</title><link rel="icon" href="o1.png"><link rel="stylesheet" href="ciz-bul.css"></head>
+<body>
+<header><a href="index.html">← O1 Draft</a><strong>Çiz Bul</strong></header>
+<main>
+<form id="entry"><h1>Çiz Bul</h1><label>Oyuncu adı <input id="name" maxlength="24" required autocomplete="nickname"></label><button id="create" type="submit">Oda kur</button><label>Oda kodu <input id="code" maxlength="6" autocomplete="off"></label><button id="join" type="submit">Odaya katıl</button></form>
+<section id="game" hidden>
+<div class="room"><strong id="room"></strong><button id="share">Bağlantıyı kopyala</button><button id="next">Turu başlat</button></div>
+<div class="play-area">
+<div><h1 id="prompt"></h1><canvas id="canvas" width="960" height="600" aria-label="Çizim tahtası"></canvas>
+<div id="tools" hidden><label>Renk <input type="color" id="color" value="#263144"></label><label>Kalınlık <select id="size"><option>3</option><option selected>7</option><option>14</option></select></label><button id="eraser">Silgi</button><button id="clear">Tahtayı temizle</button></div>
+</div>
+<aside><h2>Oyuncular</h2><ol id="players"></ol><p id="clock"></p><form id="guess-form" hidden><label>Tahminin <input id="guess" maxlength="40" autocomplete="off" required></label><button>Gönder</button></form><p id="feedback" role="status"></p></aside>
+</div></section>
+<p id="status" role="status"></p>
+</main><script src="ciz-bul.js"></script><script src="admin.js"></script></body></html>

@@ -1,0 +1,5 @@
+
+.admin-secret
+.env
+.env.*
+node_modules/

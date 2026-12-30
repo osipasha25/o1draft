@@ -1,5 +1,11 @@
 const $=id=>document.getElementById(id),c=$('field').getContext('2d')
 const teams=[0,1],kinds=[0,1],pressed=new Set()
+const teamGroups=[
+ {name:'Türkiye',teams:[0,1,2,3,4,5,6,9]},
+ {name:'İspanya',teams:[7,8,16,17,18,19,20]},
+ {name:'Diğer Ülkeler',teams:[10,11,12,13,14,15]}
+]
+const teamGroup=[0,0]
 let netMode=false,net=null,remoteKeys=new Set()
 let bot=true,phase=0,state='menu',players=[],ball,score,seconds,freeze,banner,elapsed,shake,serve,thinking,target,particles=[],trail=[],netShake=[0,0],postCool=0
 
@@ -20,19 +26,35 @@ function menu(){
  if(netMode&&i!==(net?.side??0)){side.hidden=true;return side}
   side.className='side'
   side.innerHTML='<b>'+(i?(bot?'BOT':'2. OYUNCU'):'1. OYUNCU')+'</b><h2>'+t[0]+'</h2><div class="options"></div><p class="roster">'+(phase?'Seçilen · '+names[id][kinds[i]]:'Kadro · '+names[id].join(' · '))+'</p>'
-  const list=phase?names[id].map((_,index)=>classes[index%3]):clubs
+  if(!phase){
+   const filters=document.createElement('div')
+   filters.className='team-groups'
+   filters.setAttribute('aria-label','Ülkeye göre takımlar')
+   teamGroups.forEach((group,index)=>{
+    const button=document.createElement('button')
+    button.textContent=group.name
+    button.classList.toggle('on',teamGroup[i]===index)
+    button.setAttribute('aria-pressed',teamGroup[i]===index)
+    button.onclick=()=>{teamGroup[i]=index;menu()}
+    filters.append(button)
+   })
+   side.querySelector('.options').before(filters)
+  }
+  const visibleTeams=teamGroups[teamGroup[i]].teams
+  const list=phase?names[id]:visibleTeams.map(team=>clubs[team])
   list.forEach((entry,n)=>{
    const b=document.createElement('button')
    if(phase){
-    b.innerHTML='<canvas width="300" height="330"></canvas>'+names[id][n]+'<small>'+entry[1]+'</small>'
+    b.innerHTML='<canvas width="300" height="330"></canvas>'+names[id][n]
     const ctx=b.firstChild.getContext('2d');ctx.scale(2,2)
     const preview=()=>{ctx.clearRect(0,0,150,165);footballer(ctx,id,n,i?-1:1,75,152)}
     if(portraits[id][n].image.naturalWidth)preview()
     else portraits[id][n].image.addEventListener('load',preview,{once:true})
    }else b.innerHTML='<span class="crest" style="background:linear-gradient(105deg,'+entry[1]+' 48%,'+entry[2]+' 49%)">'+entry[4]+'</span>'+entry[0]
-   const active=(phase?kinds:teams)[i]===n
+   const selection=phase?n:visibleTeams[n]
+   const active=(phase?kinds:teams)[i]===selection
    b.classList.toggle('on',active);b.setAttribute('aria-pressed',active)
-   b.onclick=()=>{(phase?kinds:teams)[i]=n;if(!phase)kinds[i]=0;fx(430,570);menu()}
+   b.onclick=()=>{(phase?kinds:teams)[i]=selection;if(!phase)kinds[i]=0;fx(430,570);menu()}
    side.querySelector('.options').append(b)
   })
   return side
@@ -62,7 +84,7 @@ onkeydown=e=>{
 onkeyup=e=>pressed.delete(e.code)
 
 // Saha, kale direği ve top sabitleri (görsel ile fizik %100 birebir uyumlu)
-const floor=546,bar=342,barBack=324,post=96,postR=8,radius=24
+const floor=546,bar=342,barBack=342,post=108,postR=8,radius=24
 const clamp=(x,l,h)=>Math.max(l,Math.min(h,x))
 
 function postSound(){
@@ -139,7 +161,7 @@ function drive(p,i,dt){
  if(jump&&p.y>=floor){p.vy=-stats[3];fx(190,310)}
  p.nod=Math.max(0,p.nod-dt);p.cool=Math.max(0,p.cool-dt);p.wind=Math.max(0,p.wind-dt)
  if(shoot&&!p.cool){p.cool=.36;p.wind=.19;p.hit=false}
- p.x=clamp(p.x+p.vx*dt,post+46,1200-post-46)
+ p.x=clamp(p.x+p.vx*dt,42,1200-42)
  p.vy+=1740*dt;p.y+=p.vy*dt
  if(p.y>floor){p.y=floor;p.vy=0}
 }
@@ -248,13 +270,13 @@ function step(dt){
  const [l,r]=players
  if(r.x-l.x<82&&Math.abs(r.y-l.y)<104){
   const mid=(r.x+l.x)/2
-  l.x=clamp(mid-41,post+46,1200-post-46-82)
+  l.x=clamp(mid-41,42,1200-42-82)
   r.x=l.x+82
  }
 
  // Top hareketi ve gerçekçi hava sürtünmesi / spin
- ball.vy+=1320*dt
- ball.vx*=Math.pow(.88,dt)
+ ball.vy+=1110*dt
+ ball.vx*=Math.pow(.74,dt)
  ball.x+=ball.vx*dt;ball.y+=ball.vy*dt
  ball.spin+=ball.av*dt
  ball.av*=Math.pow(.65,dt)
@@ -274,9 +296,12 @@ function step(dt){
   const kickP=Math.sin((p.wind/.19)*Math.PI)
   const dx=(ball.x-p.x)*p.dir,dy=ball.y-p.y
   // Krampon şut vuruşu
-  if(p.wind>0&&!p.hit&&dx>-10&&dx<94&&dy>-86&&dy<16){
-   ball.vx=p.dir*classes[p.k%3][4]+p.vx*.26
-   ball.vy=-445+Math.min(0,p.vy*.35)
+  const angle=kickP*.46
+  const bootX=-23+35*Math.cos(angle)+22*Math.sin(angle)
+  const bootY=-40-35*Math.sin(angle)+22*Math.cos(angle)
+  if(p.wind>0&&!p.hit&&dx>-4&&Math.hypot(dx-bootX,dy-bootY)<radius+23){
+   ball.vx=p.dir*820+p.vx*.28
+   ball.vy=-310+Math.min(0,p.vy*.27)
    ball.av=p.dir*18
    p.hit=true;shake=.09;fx(215,52,.11)
    spawnSparks(ball.x-p.dir*14,ball.y+6,'#bcff54',10,280)
@@ -285,20 +310,20 @@ function step(dt){
   // 1) Kafa çarpışması
   contactCircle(p.x+p.dir*2,p.y-85,40,p.vx,p.vy,.84,p)
   // 2) Krampon çarpışması
-  contactCircle(p.x+p.dir*(-23+35*Math.cos(kickP*.46)+22*Math.sin(kickP*.46)),p.y-40-35*Math.sin(kickP*.46)+22*Math.cos(kickP*.46),19,p.vx,p.vy,.82)
+  contactCircle(p.x+p.dir*bootX,p.y+bootY,19,p.vx,p.vy,.82)
  }
 
  // Zemin ve tavan çarpışması
  if(ball.y>floor-radius){
   ball.y=floor-radius
   if(ball.vy>65){
-   ball.vy=-ball.vy*.76
+   ball.vy=-ball.vy*.67
    if(Math.abs(ball.vy)>160)fx(130,72,.06)
   }else{
    ball.vy=0
   }
   // Akıcı dt-tabanlı zemin yuvarlanma sürtünmesi ve gerçekçi yuvarlanma dönüşü
-  ball.vx*=Math.pow(.48,dt)
+  ball.vx*=Math.pow(.27,dt)
   ball.av=ball.vx/radius
  }
  if(ball.y<radius){
@@ -306,8 +331,8 @@ function step(dt){
  }
 
  // Kale üst direkleri (eğimli çatı + 90 köşe direği kapsülleri — üstten/alttan geçiş %100 engelli!)
- contactSegment(-12,barBack-2,post,bar,postR,.86,0,dt)
- contactSegment(1212,barBack-2,1200-post,bar,postR,.86,1,dt)
+ contactSegment(0,bar,post,bar,postR,.86,0,dt)
+ contactSegment(1200,bar,1200-post,bar,postR,.86,1,dt)
 
  // Saha yan duvarları (yalnızca üst direğin üstündeki alanda)
  if(ball.y<bar){
@@ -315,8 +340,8 @@ function step(dt){
   if(ball.x>1200-radius){ball.x=1200-radius;ball.vx=-Math.abs(ball.vx)*.85}
  }else{
   // Gol kontrolü: top üst direğin altından kale çizgisini net biçimde geçtiğinde!
-  if(ball.x<post-radius*.5){goal(1);return}
-  if(ball.x>1200-post+radius*.5){goal(0);return}
+  if(ball.y>=bar+postR+radius-1&&ball.x+radius<post){goal(1);return}
+  if(ball.y>=bar+postR+radius-1&&ball.x-radius>1200-post){goal(0);return}
  }
 
  ball.vx=clamp(ball.vx,-1160,1160)
@@ -393,7 +418,7 @@ function drawGoalsFront(){
    const wave=rip*Math.sin(elapsed*24+y*.12)*4
    c.beginPath()
    c.moveTo(0,y)
-   c.quadraticCurveTo(post*.5,y+wave,post,y+8)
+   c.quadraticCurveTo(post*.5,y+wave,post,y)
    c.stroke()
   }
   c.restore()
@@ -512,6 +537,7 @@ function drawBall(){
 function draw(){
  c.save();c.translate(shake*7*Math.sin(elapsed*96),shake*7*Math.cos(elapsed*79))
  c.drawImage(stands,0,0)
+ drawGoalsFront()
  for(let i=0;i<4;i++){
   const x=80+345*i,z=x+Math.sin(elapsed*.64+i)*216
   shape(c,'#c3f9ff12',[[x-48,110],[x+48,110],[z+150,490],[z-150,490]],0)
@@ -534,7 +560,7 @@ function draw(){
  drawBall()
 
  // Ön kale direkleri ve file ağı (topun önünde çizilir -> gerçek derinlik!)
- drawGoalsFront()
+
 
  // Parçacıklar (gol konfetisi, şut ve direk kıvılcımları)
  for(const p of particles){

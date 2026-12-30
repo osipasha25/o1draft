@@ -51,7 +51,13 @@ function online(data){
  try{room.moves.push(room.board.move(data.move).san);room.offer=null;room.serial++}catch{return error('Geçersiz hamle.')}
  }
  if(game==='arena'){
- if(Array.isArray(data.pick)&&data.pick.length===2&&data.pick.every(Number.isInteger)&&data.pick[0]>=0&&data.pick[0]<11&&data.pick[1]>=0&&data.pick[1]<[7,6,7,3,3,3,3,3,3,3,6][data.pick[0]]&&!room.state)room.picks[side]=data.pick
+ const rosterSizes=[7,6,7,3,3,3,3,3,3,3,3,3,3,3,3,4,3,3,3,3,3]
+ if(Array.isArray(data.pick)&&data.pick.length===2&&!room.state){
+  const [team,player]=data.pick
+  if(Number.isInteger(team)&&Number.isInteger(player)&&team>=0&&team<rosterSizes.length&&player>=0&&player<rosterSizes[team]){
+   room.picks[side]=data.pick
+  }
+ }
  if(side===1&&Array.isArray(data.input)){
  room.input=data.input.filter(k=>['ArrowUp','ArrowLeft','ArrowRight','Enter','NumpadEnter'].includes(k))
  room.inputTime=Date.now()
