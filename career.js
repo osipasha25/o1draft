@@ -34,7 +34,7 @@ function validTable(table){
  return Array.isArray(table)&&table.length===clubs.length&&table.every(row=>row&&integer(row.played,0,10)&&integer(row.for,0,100)&&integer(row.against,0,100)&&integer(row.points,0,30))
 }
 function readSave(data){
- if(!data||data.format!=='o1-saha-kariyeri'||data.version!==1)throw Error('Bu dosya bir Saha Kariyeri kaydı değil.')
+ if(!data||data.format!=='o1-saha-kariyeri'||data.version!==1)throw Error('Bu dosya bir Futbol Kariyerim kaydı değil.')
  const c=data.career
  if(!c||typeof c.name!=='string'||!c.name.trim()||c.name.trim().length>24||
   !integer(c.team,0,clubs.length-1)||!integer(c.season,1,999)||!integer(c.week,0,10)||

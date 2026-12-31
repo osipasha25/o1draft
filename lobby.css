@@ -117,3 +117,18 @@ h1 { margin-bottom: 13px; font-size: clamp(28px, 4vw, 42px); line-height: 1.1; l
   .cover-notes li { padding: 5px 0; }
   .cover-notes span { font-size: 12px; }
 }
+
+.card.is-coming:hover { border-color: var(--line); background: #1b201b; }
+.card .coming-cover { grid-column: 1/-1; position: relative; margin: 0; }
+.coming-cover img { filter: brightness(.40) saturate(.65); }
+.coming-cover figcaption {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #f5faed;
+  font-size: clamp(18px, 3vw, 31px);
+  font-weight: 850;
+  letter-spacing: .12em;
+  text-shadow: 0 2px 8px #000;
+}
