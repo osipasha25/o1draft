@@ -77,9 +77,9 @@ async function poll(r){
  }catch(e){
  if(room!==r)return
  r.failures=(r.failures||0)+1
- if(e.transient&&r.failures<=3){
+ if(e.transient&&r.failures<=6){
   $('roomInfo').textContent='Bağlantı yeniden kuruluyor…'
-  setTimeout(()=>poll(r),400*r.failures)
+  setTimeout(()=>poll(r),Math.min(1600,400*r.failures))
  }else{leave();panel('home','Bağlantı kesildi',e.message)}
  }
 }

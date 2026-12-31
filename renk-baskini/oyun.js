@@ -141,7 +141,7 @@
         if (reconnecting && state) notice.textContent = ''
         reconnecting = false
       } catch (error) {
-        notice.textContent = error.message
+        notice.textContent = error.transient ? 'Bağlantı yeniden kuruluyor…' : error.message
         reconnecting = true
       } finally {
         inFlight = undefined

@@ -25,10 +25,11 @@ function advance(r,now){
  r.round++;r.end=0;r.start=now
  for(const p of r.players.values()){p.vote=-1;p.pos=null}
 }
+const parkourReconnectGrace=60000
 setInterval(()=>{
  const now=Date.now()
  for(const [code,r] of rooms){
- for(const [key,p] of r.players)if(now-p.seen>15000)r.players.delete(key)
+ for(const [key,p] of r.players)if(now-p.seen>parkourReconnectGrace)r.players.delete(key)
  if(!r.players.size)rooms.delete(code)
  else advance(r,now)
  }
@@ -41,7 +42,7 @@ function api(data){
  if(action==='public'){
  code='APEX'
  const publicRoom=rooms.get(code)
- const occupied=publicRoom&&[...publicRoom.players.values()].some(player=>now-player.seen<=15000)
+ const occupied=publicRoom&&[...publicRoom.players.values()].some(player=>now-player.seen<=parkourReconnectGrace)
  if(!occupied){
   rooms.set(code,{players:new Map(),map:crypto.randomInt(maps.length),start:now,end:0,round:1,serial:0})
  }
