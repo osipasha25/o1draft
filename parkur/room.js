@@ -17,6 +17,8 @@ function highlight(){
 }
 function sync(s,enter=false){
  const r=room
+ r.id=s.id
+ r.livePositions=Boolean(s.livePositions)
  $('roomInfo').textContent='Oda '+s.code+' · '+s.peers.length+(s.code==='APEX'?' oyuncu':'/8')
  if(r.round!==s.round){
  Object.assign(r,{round:s.round,finish:false,vote:-1,epoch:performance.now()-s.age})
@@ -34,9 +36,12 @@ function sync(s,enter=false){
  r.votes=s.votes;highlight()
  $('message').textContent=(results?results+' · ':'')+Math.ceil(s.remaining/1000)+' sn kaldı · Eşitlikte kura çekilir.'
  }
+ syncAvatars(s.peers,true)
+}
+function syncAvatars(peers,full=false){
  const live=new Set()
- for(const p of s.peers){
- if(p.id===s.id||!p.pos)continue
+ for(const p of peers){
+ if(p.id===room.id||!p.pos)continue
  live.add(p.id)
  if(!avatars.has(p.id)){
  const a=new THREE.Group()
@@ -57,10 +62,18 @@ function sync(s,enter=false){
  a.userData.target.fromArray(p.pos)
  if(a.position.distanceToSquared(a.userData.target)>16)a.position.copy(a.userData.target)
  }
- for(const [id,a] of avatars)if(!live.has(id)){disposeAvatar(a);avatars.delete(id)}
+ if(full)for(const [id,a] of avatars)if(!live.has(id)){disposeAvatar(a);avatars.delete(id)}
 }
-function drawRemotePlayers(dt){
- const blend=1-Math.exp(-dt*20)
+window.addEventListener('parkour-positions',({detail})=>{
+ if(room?.livePositions&&room.code===detail.code&&room.round===detail.round)syncAvatars(detail.players)
+})
+function drawRemotePlayers(dt,now){
+ const r=room
+ if(r?.livePositions&&playing&&now>=(r.nextPoseAt||0)){
+  if(!streamGamePosition(r.round,pos.toArray()))r.livePositions=false
+  r.nextPoseAt=now+37
+ }
+ const blend=1-Math.exp(-dt*(r?.livePositions?34:20))
  for(const a of avatars.values()){
   a.position.lerp(a.userData.target,blend)
   a.visible=a.position.distanceTo(pos)>.85
@@ -70,10 +83,10 @@ async function poll(r){
  if(room!==r)return
  const began=performance.now()
  try{
- const s=await send({key:r.key,code:r.code,round:r.round,pos:pos.toArray(),finish:r.finish,vote:r.vote})
+ const s=await send({key:r.key,code:r.code,round:r.round,pos:pos.toArray(),finish:r.finish,vote:r.vote,watchPositions:true})
  if(room!==r)return
  r.failures=0
- sync(s);setTimeout(()=>poll(r),Math.max(8,(s.remaining?250:48)-(performance.now()-began)))
+ sync(s);setTimeout(()=>poll(r),Math.max(8,(s.remaining?200:s.livePositions?230:48)-(performance.now()-began)))
  }catch(e){
  if(room!==r)return
  r.failures=(r.failures||0)+1
@@ -87,7 +100,7 @@ async function connect(action){
  const publicJoin=action==='public'
  $('join').disabled=$('create').disabled=true
  try{
-  const s=await send({action,nick:$('nick').value.trim(),code:$('code').value.trim().toUpperCase()})
+  const s=await send({action,nick:$('nick').value.trim(),code:$('code').value.trim().toUpperCase(),watchPositions:true})
   if(screen!=='online'&&!publicJoin)return
   room={key:s.key,code:s.code,skipVoteRound:publicJoin&&s.remaining?s.round:null}
   sync(s,publicJoin)

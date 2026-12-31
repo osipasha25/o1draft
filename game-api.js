@@ -21,6 +21,10 @@ function connectGameSocket(){
  socket.addEventListener('message',event=>{
   let reply
   try{reply=JSON.parse(event.data)}catch{return}
+  if(reply?.event==='parkour-positions'&&gameSocket===socket){
+   window.dispatchEvent(new CustomEvent('parkour-positions',{detail:reply}))
+   return
+  }
   const request=waitingRequests.get(reply?.id)
   if(request?.socket===socket){
    reconnectDelay=30_000
@@ -37,6 +41,11 @@ function connectGameSocket(){
   for(const request of waitingRequests.values())if(request.socket===socket)request.finish()
  })
  return socket
+}
+
+function streamGamePosition(round,pos){
+ if(gameSocket?.readyState!==WebSocket.OPEN||gameSocket.bufferedAmount>4096)return false
+ try{gameSocket.send(JSON.stringify({event:'parkour-position',round,pos}));return true}catch{return false}
 }
 
 function waitForGameSocket(socket){

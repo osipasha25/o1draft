@@ -293,7 +293,7 @@ function draw(now){
  frames++
  if(now-since>500){fps=Math.round(1000*frames/(now-since));frames=0;since=now;adapt(fps)}
  if(frames%5===0)$('stats').textContent=elapsed.toFixed(1)+' sn  ·  '+falls+' düşme  ·  CP '+cp+'/'+maps[index].checkpoints+'  ·  '+fps+' FPS'
- if(typeof drawRemotePlayers==='function')drawRemotePlayers(dt)
+ if(typeof drawRemotePlayers==='function')drawRemotePlayers(dt,now)
  renderer.render(scene,camera);requestAnimationFrame(draw)
 }
 build(0);panel('home','Parkur');requestAnimationFrame(draw)

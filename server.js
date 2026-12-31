@@ -69,12 +69,25 @@ function api(data){
  }
  p.seen=now
  if(data.round===r.round){
- if(Array.isArray(data.pos)&&data.pos.length===3&&data.pos.every(x=>Number.isFinite(x)&&Math.abs(x)<500))p.pos=data.pos
+ updateParkourPosition(r,code,p,data.pos)
  const goal=maps[r.map].blocks.at(-1)
  if(data.finish&&!r.end&&p.pos&&goal.pos.every((x,i)=>Math.abs(x-p.pos[i])<=goal.size[i]/2+.4))r.end=now+15000
  if(r.end&&Number.isInteger(data.vote)&&data.vote>=0&&data.vote<maps.length)p.vote=data.vote
  }
  return {code,key,id:p.id,map:r.map,round:r.round,age:now-r.start,remaining:r.end?r.end-now:0,votes:tally(r),peers:[...r.players.values()].map(({id,pos,nick})=>({id,pos,nick}))}
+}
+function updateParkourPosition(room,code,player,pos){
+ if(!Array.isArray(pos)||pos.length!==3||!pos.every(x=>Number.isFinite(x)&&Math.abs(x)<500))return
+ if(player.pos?.every((x,i)=>Math.abs(x-pos[i])<.01))return
+ player.pos=pos
+ publishParkour(code,room.round,{id:player.id,nick:player.nick,pos})
+}
+function streamParkourPosition(code,key,round,pos){
+ const room=rooms.get(code),player=room?.players.get(key)
+ if(player&&room.round===round){
+  player.seen=Date.now()
+  updateParkourPosition(room,code,player,pos)
+ }
 }
 const pageFiles=new Map([
  ['/','index.html'],
@@ -129,7 +142,7 @@ const server=http.createServer(async(req,res)=>{
  fs.createReadStream(__dirname+'/'+name).on('error',()=>res.destroy()).pipe(res)
  }catch{res.writeHead(400,{'Content-Type':'application/json'});res.end(JSON.stringify({error:'İstek işlenemedi.'}))}
 })
-attachGameSocket(server,gameHandlers,staticOrigin)
+const publishParkour=attachGameSocket(server,gameHandlers,staticOrigin,streamParkourPosition)
 const port=Number(process.env.PORT||process.env.O1_PORT)||8787
 server.listen(port,'0.0.0.0',()=>{
  if(process.argv.includes('--open'))require('node:child_process').spawn('explorer.exe',['http://localhost:'+port],{windowsHide:true})
