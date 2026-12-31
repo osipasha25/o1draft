@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <script src="clean-urls.js?v=career"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Saha Kariyeri · O1 Draft</title>
+  <link rel="icon" href="o1.png">
+  <link rel="stylesheet" href="career.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><img src="o1.png" alt="">Draft</a>
+    <a href="index.html#oyunlar">← Oyunlar</a>
+  </header>
+  <main>
+    <div class="masthead">
+      <div><h1>Saha Kariyeri</h1><p id="subtitle">Antrenmandan ilk 11’e. Kariyerine sahada yön ver.</p></div>
+      <div class="save-controls">
+        <button id="save" type="button" hidden>Kaydet ve indir</button>
+        <label class="file-button">Kayıt yükle<input id="file" type="file" accept=".json,application/json"></label>
+      </div>
+    </div>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <section id="start" class="welcome">
+      <img src="career-cover-v1.webp" alt="">
+      <form id="new-career">
+        <h2>Kariyer başlat</h2>
+        <label for="player-name">Oyuncu adı</label>
+        <input id="player-name" maxlength="24" autocomplete="nickname" required placeholder="Adını yaz">
+        <button class="primary">Kariyere başla</button>
+      </form>
+    </section>
+
+    <section id="career" hidden>
+      <ul class="metrics" id="metrics" aria-label="Oyuncu istatistikleri"></ul>
+      <div class="career-layout">
+        <section class="panel primary-panel">
+          <div class="panel-head"><h2 id="match-title">Sıradaki maç</h2><span id="fixture-tag"></span></div>
+          <div id="pregame">
+            <img class="match-banner" src="career-cover-v1.webp" alt="">
+            <p id="pregame-copy"></p>
+            <button id="play" class="primary" type="button">Maça çık</button>
+          </div>
+          <div id="match" hidden>
+            <div id="scoreboard" class="scoreboard" aria-live="polite"></div>
+            <div class="pitch-wrap">
+              <canvas id="pitch" width="640" height="470" aria-label="Futbol sahası. Topa dokun ve hedefin ters yönüne sürükle."></canvas>
+            </div>
+            <div class="match-controls">
+              <div class="segmented" aria-label="Vuruş türü"><button type="button" id="pass">Pas</button><button type="button" id="shot">Şut</button></div>
+              <label class="range">Güç <input id="power" type="range" min="25" max="100" value="65"></label>
+              <button id="kick" class="primary" type="button">Vur</button>
+            </div>
+            <p id="play-status" class="play-status" aria-live="polite"></p>
+          </div>
+          <div id="report" class="report" hidden></div>
+        </section>
+        <aside class="career-side">
+          <section class="panel">
+            <div class="panel-head"><h2>Hazırlık</h2><span id="energy"></span></div>
+            <div class="actions">
+              <button data-train="finish" type="button">Şut antrenmanı <span>−20 enerji</span></button>
+              <button data-train="vision" type="button">Pas antrenmanı <span>−20 enerji</span></button>
+              <button id="rest" type="button">Dinlen <span>+35 enerji</span></button>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h2>Lig tablosu</h2><span id="season-tag"></span></div>
+            <table><thead><tr><th scope="col">Kulüp</th><th scope="col">O</th><th scope="col">AV</th><th scope="col">P</th></tr></thead><tbody id="standings"></tbody></table>
+          </section>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <script src="career.js"></script>
+</body>
+</html>

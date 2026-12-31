@@ -1,0 +1,66 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:dark;--bg:#111714;--pane:#19231e;--inside:#111a15;--line:#34473b;--text:#edf3e6;--muted:#b2c2b5;--accent:#c6fa77;background:var(--bg);color:var(--text);font:16px "Segoe UI",system-ui,sans-serif}
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button,.file-button,input:not([type=range]){border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:inherit;background:var(--inside);min-height:44px}
+button,.file-button{cursor:pointer;font-weight:700}
+button:hover,.file-button:hover{border-color:#94b08f}
+button:disabled{opacity:.5;cursor:default}
+button.primary{background:var(--accent);color:#192515;border-color:transparent}
+button.primary:hover:not(:disabled){background:#defcae}
+:focus-visible,.file-button:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+.topbar,main{width:min(1120px,94vw);margin-inline:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;min-height:60px;border-bottom:1px solid var(--line)}
+.topbar>a:last-child{font-size:14px;color:var(--muted)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:850;font-size:23px;letter-spacing:-.04em}
+.brand img{width:32px;height:32px;object-fit:contain}
+main{padding:20px 0 38px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(32px,5vw,54px);line-height:1;letter-spacing:-.055em}
+h2{font-size:20px;letter-spacing:-.025em}
+.masthead,.panel-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.masthead{margin-bottom:16px}
+.masthead p{margin-top:6px;color:var(--muted)}
+.save-controls,.segmented{display:flex;gap:7px;flex-wrap:wrap}
+.file-button{position:relative;display:inline-flex;align-items:center}
+.file-button input{position:absolute;width:1px;height:1px;opacity:0;padding:0}
+.notice{margin-bottom:12px;padding:10px 12px;background:#27321f;border-radius:8px;color:#e3f5ca}
+.welcome,.panel,.metrics li{background:var(--pane);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.welcome{display:grid;grid-template-columns:1.25fr 1fr}
+.welcome img{width:100%;height:100%;min-height:230px;object-fit:cover}
+.welcome form{display:grid;gap:10px;align-content:center;padding:clamp(16px,4vw,42px)}
+.welcome h2{margin-bottom:6px}
+.welcome label{font-size:14px}
+.metrics{margin:0 0 12px;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.metrics li{padding:10px 13px;display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}
+.metrics span,.panel-head span,th{color:var(--muted);font-size:13px}
+.metrics strong{font-size:18px}
+.career-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,300px);gap:12px;align-items:start}
+.panel{padding:14px}
+.panel-head{margin-bottom:10px}
+.career-side,.actions{display:grid;gap:8px}
+.actions button{text-align:left;display:flex;justify-content:space-between;align-items:center;gap:5px}
+.actions span,.play-status,#pregame-copy,.report p{color:var(--muted);font-size:14px}
+.match-banner{display:block;width:100%;aspect-ratio:2.8;object-fit:cover;object-position:center 50%;border-radius:8px}
+#pregame-copy,.report p{margin:9px 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+tr.current{color:var(--accent);font-weight:700}
+.scoreboard{background:var(--inside);padding:8px 10px;border-radius:7px;margin-bottom:8px;font-weight:700;font-variant-numeric:tabular-nums}
+.pitch-wrap{background:#123f29;border-radius:8px;overflow:hidden}
+canvas{width:100%;height:auto;display:block;touch-action:none;cursor:crosshair}
+.match-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:9px}
+.segmented button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+.range{display:flex;align-items:center;gap:6px;flex:1;min-width:120px;font-size:14px}
+.range input{width:100%;accent-color:var(--accent)}
+.play-status{min-height:1.4em;margin-top:8px}
+.report button{margin:5px 6px 0 0}
+@media(max-width:720px){
+ .career-layout,.welcome{grid-template-columns:1fr}
+ .welcome img{height:160px;min-height:0}
+ .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .panel{padding:10px}
+}
