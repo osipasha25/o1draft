@@ -3,6 +3,7 @@ const pos=new V(),vel=new V(),spawn=new V(),world=new THREE.Group()
 scene.add(world)
 const keys=new Set(),plane=new THREE.PlaneGeometry(),ring=new THREE.TorusGeometry(1,.045,8,48)
 let blocks=[],index=0,ground=null,yaw=0,pitch=-.17,elapsed=0,falls=0,cp=0,slide=0,stun=0,eye=1.55
+let joiningPublic=false
 let playing=false,screen='home',room=null,clock=0,notice,results='',completed=new Set()
 let lunar=false
 const palette=()=>themes['theme-'+$('theme').value]
@@ -84,13 +85,23 @@ function panel(mode,title,msg=''){
  }))
  }
 }
+function enterRun(){
+ playing=true
+ screen='play'
+ $('overlay').hidden=true
+ $('parkur-touch').hidden=!touchInput.matches
+}
+function lockPointer(onError){
+ try{renderer.domElement.requestPointerLock()?.catch(onError)}catch{onError()}
+}
 function startRun(){
  fx(340,710)
- if(touchInput.matches){
-  playing=true;screen='play';$('overlay').hidden=true;$('parkur-touch').hidden=false
+ if(touchInput.matches||room?.code==='APEX'){
+  enterRun()
+  if(!touchInput.matches)lockPointer(()=>{})
   return
  }
- try{renderer.domElement.requestPointerLock()?.catch(lockError)}catch{lockError()}
+ lockPointer(lockError)
 }
 function lockError(){if(!playing&&screen!=='vote')panel('pause','Oyuna hazır','Fareyi etkinleştirmek için Devam et düğmesine bas.')}
 $('nick').oninput=()=>{$('message').textContent=''}
@@ -106,17 +117,21 @@ function validPlayer(){
 $('exit').onclick=()=>leave()
 $('solo').onclick=()=>validPlayer()&&panel('pick','Harita seç','Tek oyunculu')
 $('multi').onclick=()=>{
- if(!validPlayer())return
- panel('online','Çevrimiçi','Herkese açık odaya bağlanılıyor…')
- $('online').hidden=true
+ if(joiningPublic||!validPlayer())return
+ joiningPublic=true
+ $('solo').disabled=$('multi').disabled=true
+ $('multi').textContent='Bağlanıyor…'
+ fx(340,710)
+ if(!touchInput.matches)lockPointer(()=>{})
  connect('public')
  }
 $('back').onclick=()=>{leave();build(0);panel('home','Parkur')}
 $('resume').onclick=startRun
 document.onpointerlockchange=()=>{
+ if(joiningPublic)return
  if(document.pointerLockElement===renderer.domElement){
- if(screen==='vote'){document.exitPointerLock();return}
- playing=true;screen='play';$('overlay').hidden=true
+  if(screen==='vote'||screen==='home'){document.exitPointerLock();return}
+  enterRun()
  }else if(playing&&!touchInput.matches)panel('pause','Mola',room?'Odadaki yarış devam ediyor.':maps[index].name)
 }
 function pauseFromTouch(){
@@ -133,7 +148,8 @@ bindTouchKeys($('parkur-touch'),()=>playing,(key,down)=>{
 })
 let touchLook=null
 renderer.domElement.addEventListener('pointerdown',event=>{
- if(!playing||event.pointerType!=='touch'||touchLook)return
+ if(!playing||document.pointerLockElement===renderer.domElement||touchLook)return
+ if(event.pointerType==='mouse'&&event.button!==0)return
  event.preventDefault()
  renderer.domElement.setPointerCapture(event.pointerId)
  touchLook={id:event.pointerId,x:event.clientX,y:event.clientY}
@@ -149,7 +165,7 @@ for(const eventName of ['pointerup','pointercancel','lostpointercapture']){
  renderer.domElement.addEventListener(eventName,event=>{if(touchLook?.id===event.pointerId)touchLook=null})
 }
 onblur=()=>{keys.clear();if(playing)panel('pause','Mola')}
-onmousemove=e=>{if(playing&&!touchInput.matches){yaw-=e.movementX*.0022;pitch=THREE.MathUtils.clamp(pitch-e.movementY*.0022,-1.5,1.5)}}
+onmousemove=e=>{if(playing&&document.pointerLockElement===renderer.domElement){yaw-=e.movementX*.0022;pitch=THREE.MathUtils.clamp(pitch-e.movementY*.0022,-1.5,1.5)}}
 onkeydown=e=>{
  if(!playing)return
  if(e.code==='Escape'){panel('pause','Mola',room?'Odadaki yarış devam ediyor.':maps[index].name);return}

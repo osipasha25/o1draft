@@ -37,7 +37,11 @@ function api(data){
  if(['create','join','public'].includes(action)&&(!/^[\p{L}\p{N}_ -]{1,16}$/u.test(nick)))return {error:'Geçerli bir oyuncu adı gir.'}
  if(action==='public'){
  code='APEX'
- if(!rooms.has(code))rooms.set(code,{players:new Map(),map:0,start:now,end:0,round:1,serial:0})
+ const publicRoom=rooms.get(code)
+ const occupied=publicRoom&&[...publicRoom.players.values()].some(player=>now-player.seen<=15000)
+ if(!occupied){
+  rooms.set(code,{players:new Map(),map:crypto.randomInt(maps.length),start:now,end:0,round:1,serial:0})
+ }
  }
  if(action==='create'){
  if(rooms.size>=64)return {error:'Oda sınırına ulaşıldı.'}
@@ -54,7 +58,11 @@ function api(data){
  }
  const p=r.players.get(key)
  if(!p)return {error:'Bağlantı kesildi. Tekrar katıl.'}
- if(action==='leave'){r.players.delete(key);return {}}
+ if(action==='leave'){
+  r.players.delete(key)
+  if(!r.players.size)rooms.delete(code)
+  return {}
+ }
  p.seen=now
  if(data.round===r.round){
  if(Array.isArray(data.pos)&&data.pos.length===3&&data.pos.every(x=>Number.isFinite(x)&&Math.abs(x)<500))p.pos=data.pos

@@ -15,16 +15,21 @@ function highlight(){
  b.textContent=(i+1)+' · '+maps[i].name+' · '+room.votes[i]+' oy'
  }
 }
-function sync(s){
+function sync(s,enter=false){
  const r=room
  $('roomInfo').textContent='Oda '+s.code+' · '+s.peers.length+(s.code==='APEX'?' oyuncu':'/8')
  if(r.round!==s.round){
  Object.assign(r,{round:s.round,finish:false,vote:-1,epoch:performance.now()-s.age})
  build(s.map)
- panel('pause',maps[s.map].name,'Oda '+s.code+' · İlk bitiren oylamayı başlatır.')
- $('resume').textContent='Yarışa gir'
+ if(enter){
+  enterRun()
+  if(!touchInput.matches&&!document.pointerLockElement)notify('Etrafa bakmak için sahayı fareyle sürükle.')
+ }else{
+  panel('pause',maps[s.map].name,'Oda '+s.code+' · İlk bitiren oylamayı başlatır.')
+  $('resume').textContent='Yarışa gir'
  }
- if(s.remaining){
+ }
+ if(s.remaining&&r.skipVoteRound!==s.round){
  if(screen!=='vote')panel('vote','Haritayı oylayın')
  r.votes=s.votes;highlight()
  $('message').textContent=(results?results+' · ':'')+Math.ceil(s.remaining/1000)+' sn kaldı · Eşitlikte kura çekilir.'
@@ -59,13 +64,23 @@ async function poll(r){
  }catch(e){if(room===r){leave();panel('home','Bağlantı kesildi',e.message)}}
 }
 async function connect(action){
+ const publicJoin=action==='public'
  $('join').disabled=$('create').disabled=true
  try{
- const s=await send({action,nick:$('nick').value.trim(),code:$('code').value.trim().toUpperCase()})
- if(screen!=='online'&&action!=='public')return
- room={key:s.key,code:s.code};sync(s);poll(room)
+  const s=await send({action,nick:$('nick').value.trim(),code:$('code').value.trim().toUpperCase()})
+  if(screen!=='online'&&!publicJoin)return
+  room={key:s.key,code:s.code,skipVoteRound:publicJoin&&s.remaining?s.round:null}
+  sync(s,publicJoin)
+  poll(room)
  }catch(e){panel('home','Bağlantı kurulamadı',e.message)}
- finally{$('join').disabled=$('create').disabled=false}
+ finally{
+  $('join').disabled=$('create').disabled=false
+  if(publicJoin){
+   joiningPublic=false
+   $('solo').disabled=$('multi').disabled=false
+   $('multi').textContent='Çevrimiçi'
+  }
+ }
 }
 $('join').onclick=()=>connect('join')
 $('create').onclick=()=>connect('create')
