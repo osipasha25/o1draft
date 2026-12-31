@@ -535,7 +535,7 @@ function endGame(kind,prize,subtitle){
   </div>
   <div class="modal-actions">
    <button class="play" id="replayBtn">▶ &nbsp; Tekrar Oyna</button>
-   <a class="btn-sec" href="index.html">← Ana Menü</a>
+   <a class="btn-sec" href="${location.protocol==='file:'?'index.html':'/'}">← Ana Menü</a>
   </div>
  `)
  $('replayBtn').onclick=()=>{closeModal();stopConfetti();startGame()}
