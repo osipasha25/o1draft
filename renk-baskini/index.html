@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Renk Baskını · O1 Draft</title>
+  <link rel="icon" href="/o1.png">
+  <link rel="stylesheet" href="/son-harf/oyun.css">
+  <link rel="stylesheet" href="/renk-baskini/oyun.css">
+  <script defer src="/game-api.js"></script>
+  <script defer src="/renk-baskini/oyun.js"></script>
+  <script defer src="/admin.js"></script>
+</head>
+<body>
+  <header class="top"><a href="/">← Oyunlar</a><span>2–4 oyuncu · Çevrimiçi</span></header>
+  <main>
+    <h1>Renk Baskını</h1>
+    <section class="panel entrance" id="entrance" aria-label="Çevrimiçi oda">
+      <div class="intro"><p>Geçtiğin kareleri kendi rengine boya. Rakibin boyadığı kareleri de alabilirsin. 60 saniye sonunda en çok kareyi boyayan kazanır.</p></div>
+      <form id="lobby">
+        <label for="name">Oyuncu adı</label>
+        <input id="name" maxlength="20" autocomplete="nickname" required>
+        <button id="create" class="primary" type="submit">Oda kur</button>
+        <hr>
+        <label for="code">Oda kodu</label>
+        <div class="input-row">
+          <input id="code" maxlength="4" inputmode="numeric" placeholder="4 rakam">
+          <button id="join" type="submit">Katıl</button>
+        </div>
+      </form>
+    </section>
+    <section id="room" hidden aria-label="Renk Baskını odası">
+      <div class="room-bar">
+        <div>Oda kodu <strong id="room-code"></strong></div>
+        <div class="room-actions"><button id="invite">Daveti kopyala</button><button id="leave">Odadan çık</button></div>
+      </div>
+      <div class="panel match">
+        <div class="room-bar"><h2 id="status" aria-live="polite"></h2><strong id="seconds" hidden></strong></div>
+        <ul id="scores"></ul>
+        <button class="primary" id="start" hidden>Maçı başlat</button>
+        <canvas id="board" width="720" height="480" aria-label="Renk Baskını arenası" hidden></canvas>
+        <p class="keys" id="keys" hidden>Yön tuşları veya WASD ile hareket et.</p>
+        <div class="controls" id="controls" hidden>
+          <button data-direction="up" aria-label="Yukarı">↑</button>
+          <button data-direction="left" aria-label="Sol">←</button>
+          <button data-direction="down" aria-label="Aşağı">↓</button>
+          <button data-direction="right" aria-label="Sağ">→</button>
+        </div>
+      </div>
+    </section>
+    <p id="notice" role="status"></p>
+  </main>
+</body>
+</html>

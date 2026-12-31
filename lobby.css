@@ -154,3 +154,8 @@ h1 { margin-bottom: 13px; font-size: clamp(28px, 4vw, 42px); line-height: 1.1; l
 }
 .word-cover b:nth-child(4) { width: auto; background: transparent; color: #d3f883; box-shadow: none; }
 .word-cover b:last-child { background: #d3f883; box-shadow: 0 4px 0 #81a64c, 0 10px 18px #0b1718a0; }
+.card .paint-cover { background: repeating-linear-gradient(0deg, #ffffff12 0 1px, transparent 1px 19px), repeating-linear-gradient(90deg, #ffffff12 0 1px, #202233 1px 19px); }
+.paint-cover b, .paint-cover b:nth-child(4) { width: clamp(22px, 7vw, 54px); background: #64dcff; transform: rotate(-12deg); box-shadow: 0 5px #131626; }
+.paint-cover b:nth-child(2) { background: #ff789f; transform: translateY(-20%) rotate(13deg); }
+.paint-cover b:nth-child(3) { background: #dcf473; transform: translateY(18%) rotate(-8deg); }
+.paint-cover b:last-child { background: #aa93ff; transform: rotate(12deg); }

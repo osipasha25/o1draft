@@ -14,8 +14,8 @@ adminForm.onsubmit=async event=>{
  if(!response.ok)throw Error(response.status===403?'Şifre geçersiz veya deneme sınırına ulaşıldı.':'Panel için O1 Draft sunucusunu başlat.')
  const data=await response.json()
  const path=location.pathname
- const current=path.startsWith('/son-harf/')?'son-harf':path.includes('parkur/')?'parkur':path.endsWith('arena.html')?'arena':path.endsWith('chess.html')?'chess':path.endsWith('milyoner.html')?'quiz':path.includes('futdraft/')?'draft':'all'
- const labels={parkur:'Parkur',arena:'Kafa Arenası',chess:'Satranç','son-harf':'Son Harf'}
+ const current=path.startsWith('/renk-baskini/')?'renk-baskini':path.startsWith('/son-harf/')?'son-harf':path.includes('parkur/')?'parkur':path.endsWith('arena.html')?'arena':path.endsWith('chess.html')?'chess':path.endsWith('milyoner.html')?'quiz':path.includes('futdraft/')?'draft':'all'
+ const labels={parkur:'Parkur',arena:'Kafa Arenası',chess:'Satranç','son-harf':'Son Harf','renk-baskini':'Renk Baskını'}
  const rooms=data.rooms.filter(room=>current==='all'||room.game===current)
  adminOutput.textContent=rooms.length?rooms.map(room=>labels[room.game]+' · '+room.code+' · '+room.count+' oyuncu').join('\n'):['quiz','draft'].includes(current)?'Bu oyun tek oyunculu.':'Aktif oda yok.'
  }catch(e){adminOutput.textContent=e.message}

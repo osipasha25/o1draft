@@ -1,0 +1,15 @@
+:root { background: #151523; --line: #454362; --lime: #dcf473; }
+.panel { background: #232339; }
+.intro { background: radial-gradient(ellipse at top left, #4e3f7f, #232339 76%); }
+.match { padding: clamp(12px, 3vw, 22px); }
+#scores { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; margin: 0 0 12px; padding: 0; }
+#scores li { border-inline-start: 5px solid var(--player-color); background: #181826; border-radius: 5px; padding: 5px 9px; overflow-wrap: anywhere; max-width: 100%; }
+#seconds { color: var(--lime); font-variant-numeric: tabular-nums; }
+#board { display: block; width: min(100%, 720px, 105vh); height: auto; margin-inline: auto; border-radius: 8px; }
+.keys { text-align: center; margin-top: 8px; color: var(--muted); }
+.controls { display: none; justify-content: center; gap: 8px; margin-top: 10px; }
+.controls button { width: 50px; min-height: 46px; font-size: 22px; touch-action: none; user-select: none; }
+@media (any-pointer: coarse) {
+  .controls { display: flex; }
+  .keys { display: none; }
+}

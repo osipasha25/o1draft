@@ -12,6 +12,8 @@
   ['/kariyer.html','/kariyer'],
   ['/son-harf','/son-harf/'],
   ['/son-harf/index.html','/son-harf/'],
+  ['/renk-baskini','/renk-baskini/'],
+  ['/renk-baskini/index.html','/renk-baskini/'],
   ['/futdraft/draft.html','/futdraft/draft']
  ])
  const current=cleanPaths.get(location.pathname)
