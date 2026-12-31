@@ -1,40 +1,72 @@
 const ChessGame=exports.Chess
 const $=id=>document.getElementById(id)
 let board=new ChessGame(),mode='bot',selected='',connection=null,version=0,pending=false
-const profiles={
- p:'M28 55Q34 47 34 35A12 12 0 1 1 46 35Q46 47 52 55Z',
- n:'M22 57Q21 46 46 31L34 33 25 41 17 33 29 15 39 15 48 9Q60 17 58 39L55 57Z',
- b:'M26 56Q32 48 33 37Q22 31 28 23L40 11 53 27Q56 34 47 39L53 56Z',
- r:'M24 56 28 34 22 28 22 14 31 14 31 22 36 22 36 14 44 14 44 22 49 22 49 14 58 14 58 28 52 34 56 56Z',
- q:'M23 55 17 23 29 35 39 15 50 35 63 23 56 55Z',
- k:'M24 55 27 39Q12 21 29 23L40 29 51 23Q66 23 54 39L56 55Z'
+const pieceShapes={
+ p:{
+  body:'M24 62H56L53 56Q46 49 45 39C51 37 54 32 54 26A14 14 0 0 0 26 26C26 32 29 37 35 39Q34 49 27 56Z',
+  detail:'M28 41Q40 45 52 41'
+ },
+ r:{
+  body:'M20 62H60L56 54L54 33L58 27V13H48V21H44V13H36V21H32V13H22V27L26 33L24 54Z',
+  detail:'M23 28H57 M27 34H53 M25 51H55'
+ },
+ n:{
+  body:'M17 62H61L57 55C62 48 64 35 58 24Q55 16 48 11L43 5L39 13L30 16L24 24L13 35L17 44L28 45L35 37L43 37C37 40 27 44 25 55Z',
+  detail:'M46 16Q56 23 58 34Q60 46 53 55 M17 39L24 36 M31 26L36 24'
+ },
+ b:{
+  body:'M21 62H59L55 55Q46 49 46 39C57 36 57 27 52 20L40 6L28 20C23 27 23 36 34 39Q34 49 25 55Z',
+  detail:'M43 17L35 29 M27 38Q40 43 53 38 M26 55Q40 59 54 55'
+ },
+ q:{
+  body:'M20 62H60L56 55L53 41L63 17L51 22L49 33L41 13L32 33L27 22L17 17L27 41L24 55Z',
+  detail:'M27 41Q40 46 53 41 M25 54Q40 57 55 54',
+  beads:[[17,15,4],[40,10,4],[63,15,4]]
+ },
+ k:{
+  body:'M21 62H59L55 55L52 43Q61 34 58 27Q54 20 45 24V17H53V10H45V4H35V10H27V17H35V24Q26 20 22 27Q19 34 28 43L25 55Z',
+  detail:'M27 43Q40 47 53 43 M26 54Q40 57 54 54'
+ }
 }
 const pieceImages={}
 function pieceImage(color,type){
  const key=color+type
  if(pieceImages[key])return pieceImages[key]
- const cv=document.createElement('canvas');cv.width=cv.height=384
- const c=cv.getContext('2d');c.scale(4.8,4.8)
- const white=color==='w',edge=white?'#765637':'#080f17'
- const g=c.createLinearGradient(17,0,64,0)
- for(const [p,col] of (white?[[0,'#aa8250'],[.2,'#f6e7c7'],[.4,'#fff9e6'],[.64,'#ddc39a'],[.85,'#a77c48'],[1,'#77522f']]:[[0,'#111820'],[.2,'#485563'],[.4,'#7a8791'],[.55,'#3a4855'],[.8,'#17232e'],[1,'#080e15']]))g.addColorStop(p,col)
- c.lineJoin='round';c.lineCap='round'
- function path(d){c.fillStyle=g;c.strokeStyle=edge;c.lineWidth=1.05;const p=new Path2D(d);c.fill(p);c.stroke(p)}
- function oval(x,y,rx,ry,fill=g){c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fillStyle=fill;c.fill();c.strokeStyle=edge;c.lineWidth=.8;c.stroke()}
- c.save();c.filter='blur(2px)';oval(41,72,25,3,'#0006');c.restore()
- path('M18 68Q18 65 23 64L57 64Q62 65 62 68L62 71Q40 77 18 71Z')
- oval(40,65,20,4)
- path('M25 63Q27 59 29 55Q34 48 34 40L46 40Q46 49 51 55L55 63Q40 68 25 63Z')
- oval(40,55,12,2.5)
- if(type==='p'){path('M30 40L32 36L48 36L50 40L49 43L31 43Z');oval(40,26,10,11)}
- if(type==='r'){path('M29 43L29 22L25 20L25 10L32 10L32 16L37 16L37 10L43 10L43 16L48 16L48 10L55 10L55 20L51 22L51 43Z');oval(40,43,12,2)}
- if(type==='b'){path('M29 41Q29 37 35 35Q25 29 32 18L40 8Q49 16 51 22Q57 31 45 35Q51 37 51 41Z');c.strokeStyle=edge;c.lineWidth=2;c.beginPath();c.moveTo(44,17);c.lineTo(37,28);c.stroke();oval(40,42,12,2)}
- if(type==='q'){path('M28 41L23 17L32 25L40 12L48 25L57 17L52 41Z');for(const [x,y]of [[23,15],[40,10],[57,15]])oval(x,y,3,3);oval(40,39,12,2);oval(40,44,13,3)}
- if(type==='k'){path('M28 42L28 33Q16 19 28 20L40 26L52 20Q64 19 52 33L52 42Z');path('M37 8L43 8L43 13L49 13L49 18L43 18L43 27L37 27L37 18L31 18L31 13L37 13Z');oval(40,43,13,3)}
- if(type==='n'){path('M27 47Q26 36 37 31L45 27L36 26L28 31L21 27L27 18L36 11L46 12L50 7L55 15Q64 24 57 47Z');c.strokeStyle=edge;c.lineWidth=1.6;c.beginPath();c.moveTo(50,17);c.quadraticCurveTo(58,30,51,40);c.stroke();oval(39,20,1.5,1.5,white?'#30281e':'#ccd8df');oval(28,26,1,.8,edge)}
- c.strokeStyle=white?'#fff8e1aa':'#9db4c188';c.lineWidth=.7
- for(const y of [61,68]){c.beginPath();c.moveTo(25,y);c.quadraticCurveTo(40,y+3,55,y);c.stroke()}
- return pieceImages[key]=cv.toDataURL()
+ const canvas=document.createElement('canvas')
+ canvas.width=canvas.height=224
+ const ctx=canvas.getContext('2d')
+ ctx.scale(2.8,2.8)
+ ctx.lineJoin='round'
+ ctx.lineCap='round'
+ const ivory=color==='w'
+ const fill=ctx.createLinearGradient(19,12,62,63)
+ fill.addColorStop(0,ivory?'#fff9e8':'#687989')
+ fill.addColorStop(.54,ivory?'#f0ddae':'#334453')
+ fill.addColorStop(1,ivory?'#c8965b':'#18242e')
+ const outline=ivory?'#654a32':'#0b1219'
+ const rim=ivory?'#fff8df':'#9aadb8'
+ function paint(shape,material=fill){
+  ctx.fillStyle=material
+  ctx.strokeStyle=outline
+  ctx.lineWidth=2.6
+  ctx.fill(shape)
+  ctx.stroke(shape)
+ }
+ const {body,detail,beads=[]}=pieceShapes[type]
+ paint(new Path2D(body))
+ for(const [x,y,radius] of beads){
+  const bead=new Path2D()
+  bead.arc(x,y,radius,0,Math.PI*2)
+  paint(bead)
+ }
+ paint(new Path2D('M21 60H59Q64 60 66 65L68 70Q68 74 64 74H16Q12 74 12 70L14 65Q16 60 21 60Z'))
+ ctx.strokeStyle=rim
+ ctx.lineWidth=1.7
+ ctx.stroke(new Path2D('M18 68H62'))
+ ctx.strokeStyle=ivory?'#8b633f':'#b1bfcb'
+ ctx.lineWidth=2
+ ctx.stroke(new Path2D(detail))
+ return pieceImages[key]=canvas.toDataURL()
 }
 const values={p:100,n:320,b:330,r:500,q:900,k:0}
 function draw(){
@@ -153,7 +185,7 @@ $('setup').onsubmit=async e=>{
  $('start').disabled=true;$('warning').textContent=''
  try{
   mode=['create','join'].includes(action)?'online':action
-  connection=mode==='online'?await roomRequest('chess',{action,nick,code:$('code').value.trim().toUpperCase()}):null
+  connection=mode==='online'?await roomRequest('chess',{action,nick,code:$('code').value.trim()}):null
   board=new ChessGame();selected=result='';promotion=offer=null
   names=[nick,mode==='local'?other:'Bot']
   $('setup').hidden=true;$('match').hidden=false;$('info').textContent=''

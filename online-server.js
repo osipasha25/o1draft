@@ -1,4 +1,4 @@
-const {randomBytes,randomUUID,scryptSync,timingSafeEqual}=require('node:crypto')
+const {randomBytes,randomInt,randomUUID,scryptSync,timingSafeEqual}=require('node:crypto')
 const {readFileSync}=require('node:fs')
 const {Chess}=require('./vendor/package/dist/cjs/chess.js')
 const games=new Map(),attempts=new Map()
@@ -11,7 +11,9 @@ function online(data){
  if(action==='create'){
  if(games.size>=100)return error('Oda sınırına ulaşıldı.')
  let id
- do{id=randomBytes(4).toString('hex').toUpperCase()}while(games.has(id))
+ do{
+  id=game==='chess'?String(randomInt(1000,10000)):randomBytes(4).toString('hex').toUpperCase()
+ }while(games.has(id))
  room={code:id,game,players:[randomUUID()],time:Date.now(),moves:[],input:[],picks:[]}
  if(game==='chess'){
   room.board=new Chess()

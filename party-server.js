@@ -1,4 +1,4 @@
-const {randomBytes,randomUUID}=require('node:crypto')
+const {randomInt,randomUUID}=require('node:crypto')
 const drawingRooms=new Map(),draftRooms=new Map()
 const words=['uçurtma','kaplumbağa','mikroskop','denizaltı','çaydanlık','roket','pusula','kardan adam','bisiklet','rüzgâr gülü','piyano','ahtapot','fener','şemsiye','dondurma','gökkuşağı']
 const clean=value=>String(value??'').trim()
@@ -11,7 +11,7 @@ function drawing(data){
  let code=clean(data.code).toUpperCase(),room=drawingRooms.get(code),key=data.key
  if(data.action==='create'){
   if(drawingRooms.size>=100)return {error:'Oda sınırına ulaşıldı.'}
-  do{code=randomBytes(3).toString('hex').toUpperCase()}while(drawingRooms.has(code))
+  do{code=String(randomInt(1000,10000))}while(drawingRooms.has(code))
   room={players:new Map(),segments:[],revision:0,round:0,touched:Date.now()}
   drawingRooms.set(code,room)
  }

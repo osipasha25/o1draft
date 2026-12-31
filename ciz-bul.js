@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id)
 const canvas=$('canvas'),ctx=canvas.getContext('2d')
 let state=null,active=false,point=null,pending=[],revision=-1,cursor=0,eraser=false
-const invite=(new URLSearchParams(location.search).get('room')||'').trim().toUpperCase()
+const invite=(new URLSearchParams(location.search).get('room')||'').trim()
 let entryMode='create'
 function setEntryMode(mode){
  entryMode=mode
@@ -16,7 +16,7 @@ function setEntryMode(mode){
 try{$('name').value=localStorage.getItem('cizBulNickname')||''}catch{}
 $('create-mode').onclick=()=>setEntryMode('create')
 $('join-mode').onclick=()=>setEntryMode('join')
-if(/^[A-F0-9]{6}$/.test(invite)){
+if(/^[0-9]{4}$/.test(invite)){
  $('code').value=invite
  setEntryMode('join')
 }
@@ -77,7 +77,7 @@ $('entry').onsubmit=async event=>{
  }
 }
 async function sendAndEnter(name){
- const code=$('code').value.trim().toUpperCase()
+ const code=$('code').value.trim()
  render(await send({action:entryMode,name,code,revision,cursor}))
  try{localStorage.setItem('cizBulNickname',name)}catch{}
  $('welcome').hidden=true

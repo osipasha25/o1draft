@@ -1,7 +1,7 @@
 <!doctype html><html lang="tr" class="page-chess"><meta charset="utf-8">
 <script src="clean-urls.js"></script>
 <script src="game-api.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Satranç • O1 Draft</title><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="chess.css"><link rel="icon" href="o1.png">
+<title>Satranç • O1 Draft</title><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="chess.css?v=pieces4"><link rel="icon" href="o1.png">
 <link rel="stylesheet" href="mobile.css">
 <header><nav><a href="index.html">← O1 Draft</a><strong>Satranç</strong></nav></header>
 <main>
@@ -10,7 +10,7 @@
 <label>Oyuncu adı<input id="nick" maxlength="20" required placeholder="Takma adın"></label>
 <label>Oyun modu<select id="mode"><option value="bot">Bota karşı</option><option value="local">Aynı cihazda iki kişi</option><option value="create">Özel oda kur</option><option value="join">Özel odaya katıl</option></select></label>
 <label hidden id="second">Siyah oyuncunun adı<input id="other" maxlength="20" placeholder="2. oyuncu"></label>
-<label hidden id="room">Oda kodu<input id="code" maxlength="8"></label>
+<label hidden id="room">Oda kodu<input id="code" maxlength="4" minlength="4" inputmode="numeric" pattern="[0-9]{4}" autocomplete="off" placeholder="4 rakam"></label>
 <button class="primary" id="start">Başlat</button><output id="warning"></output>
 </form>
 <div id="match" hidden>
@@ -24,4 +24,4 @@
 </div></aside></div>
 <dialog id="confirm"><p id="question"></p><button id="yes">Terk et</button><button id="no">Vazgeç</button></dialog>
 </main>
-<script>var exports={}</script><script src="vendor/package/dist/cjs/chess.js"></script><script src="online.js?v=rooms"></script><script src="chess-ui.js"></script><script src="admin.js"></script></html>
+<script>var exports={}</script><script src="vendor/package/dist/cjs/chess.js"></script><script src="online.js?v=rooms"></script><script src="chess-ui.js?v=pieces4"></script><script src="admin.js"></script></html>

@@ -33,8 +33,10 @@ dialog{margin:auto}dialog::backdrop{background:#040817aa}
 #board .square.dark{background-color:#76523c;background-image:repeating-linear-gradient(96deg,#1e130d0d 0 2px,transparent 2px 9px),linear-gradient(125deg,#d4a47533,transparent 70%)}
 #board .coord{font-size:clamp(8px,1.2vw,11px);color:#704e31;z-index:1}
 #board .dark .coord{color:#eed2a3}
-#board img.piece{padding:2%;filter:drop-shadow(0 3px 2px #0005)}
+#board img.piece{padding:1%;filter:drop-shadow(0 2px 1px #0006)}
 #board .square.last{box-shadow:inset 0 0 0 4px #e9c35c;background-color:#baa45e}
 #board .square.chosen{box-shadow:inset 0 0 0 4px #c8fc84;background-color:#819250}
 #board .square:hover{box-shadow:inset 0 0 0 2px #ffe4ae}
 #board .square.target:after{background:#cfed91;box-shadow:0 1px 4px #0005}
+
+.page-chess #code { letter-spacing: .18em; font-variant-numeric: tabular-nums; }

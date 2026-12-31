@@ -26,7 +26,7 @@
         <input id="name" maxlength="24" required autocomplete="nickname" placeholder="Örn. Osi">
         <div id="room-code-field" hidden>
           <label class="field" for="code">Oda kodu</label>
-          <input id="code" maxlength="6" minlength="6" pattern="[A-Fa-f0-9]{6}" autocomplete="off" autocapitalize="characters" placeholder="6 karakter">
+          <input id="code" maxlength="4" minlength="4" inputmode="numeric" pattern="[0-9]{4}" autocomplete="off" placeholder="4 rakam">
         </div>
         <button class="primary" id="submit" type="submit">Oda kur</button>
         <p id="entry-status" role="status"></p>
