@@ -32,23 +32,72 @@ const heads=['gs','fb','bjk','ts','erz','diy'].map(code=>{
 
 
 
+const bootImages=new Map()
 function drawBoot(c,primary,accent){
- const upper=new Path2D('M-29 12 Q-34 8 -32 -3 L-28 -21 Q-26 -26 -20 -23 L-10 -16 L3 -14 Q10 -11 15 -5 L30 1 Q42 5 40 13 Q38 20 24 21 L-23 21 Q-29 20 -29 12Z')
- const leather=c.createLinearGradient(-16,-23,8,20)
- leather.addColorStop(0,'#385276')
- leather.addColorStop(.5,'#182844')
- leather.addColorStop(1,'#080f24')
- c.fillStyle=leather;c.fill(upper)
- c.strokeStyle='#070d1d';c.lineWidth=3;c.stroke(upper)
- const sole=new Path2D('M-31 12 Q-18 17 3 15 L28 13 Q35 12 40 9 L39 17 Q35 23 24 24 L-24 24 Q-30 22 -31 12Z')
- c.fillStyle=primary;c.fill(sole);c.stroke(sole)
- for(const x of [-22,-7,13,28])rect(c,x,21,6,5,1.4,'#101729',1)
- shape(c,accent,[[-27,-16],[-15,-10],[-17,1],[-28,6]],0)
- shape(c,accent,[[10,4],[17,2],[31,7],[23,10]],0)
- for(let i=0;i<3;i++){
- c.beginPath();c.moveTo(-9+i*6,-10+i*2);c.lineTo(-14+i*7,-3+i*3)
- c.strokeStyle='#eef6ff';c.lineWidth=2.6;c.stroke()
+ const key=primary+accent
+ if(!bootImages.has(key))bootImages.set(key,paintBoot(primary,accent))
+ c.drawImage(bootImages.get(key),-36,-26,80,54)
+}
+
+function paintBoot(primary,accent){
+ const canvas=document.createElement('canvas')
+ canvas.width=240
+ canvas.height=162
+ const ctx=canvas.getContext('2d')
+ ctx.scale(3,3)
+ ctx.translate(36,26)
+ ctx.lineCap='round'
+ ctx.lineJoin='round'
+ const outline='#0a1018'
+ const upper='M-32 14Q-35 5 -29 -17Q-28 -21 -23 -20Q-20 -19 -18 -13Q-15 -8 -6 -10L-5 -17Q-4 -22 0 -22L11 -15Q17 -12 24 -4L35 0Q42 3 41 10Q40 15 30 16L-24 17Q-29 17 -32 14Z'
+ function fillPath(d,fill,width=0){
+  const path=new Path2D(d)
+  ctx.fillStyle=fill
+  ctx.fill(path)
+  if(width){
+   ctx.strokeStyle=outline
+   ctx.lineWidth=width
+   ctx.stroke(path)
+  }
  }
+ function strokePath(d,color,width,dash=[]){
+  ctx.strokeStyle=color
+  ctx.lineWidth=width
+  ctx.setLineDash(dash)
+  ctx.stroke(new Path2D(d))
+  ctx.setLineDash([])
+ }
+ for(const [x,y] of [[-26,0],[-16,1],[-1,0],[12,1],[24,0],[33,-1]]){
+  fillPath('M'+(x-2.7)+' '+(19+y)+'h6l-1 5q-2.4 1.5 -4.5 0Z','#bdc6cd',1.2)
+  fillPath('M'+(x-2)+' '+(23+y)+'h4.7l-.4 1.5q-2 1 -3.8 0Z',primary)
+ }
+ const sole=ctx.createLinearGradient(0,13,0,23)
+ sole.addColorStop(0,'#edf2f5')
+ sole.addColorStop(1,'#9aaab7')
+ fillPath('M-33 12Q-21 13 -14 15L28 14Q36 14 41 10Q43 15 33 18L22 20Q18 22 11 21L-19 21Q-24 20 -28 19Q-32 18 -33 12Z',sole,1.6)
+ const leather=ctx.createLinearGradient(-14,-21,6,18)
+ leather.addColorStop(0,'#586573')
+ leather.addColorStop(.48,'#303b47')
+ leather.addColorStop(1,'#151d26')
+ fillPath(upper,leather,2)
+ ctx.save()
+ ctx.clip(new Path2D(upper))
+ fillPath('M-31 -15L-24 -19Q-20 -18 -19 -11L-29 -4L-33 -5Z',accent)
+ fillPath('M-31 -4Q-21 -2 -17 9L-13 16H-28Z','#232d39')
+ fillPath('M-14 17L6 -9L12 -6L-6 17Z','#e9f0f5')
+ fillPath('M-3 17L16 -5L22 -2L5 17Z','#bfcbd5')
+ fillPath('M15 16Q19 5 30 3Q36 2 39 4L43 10Q36 13 27 16Z','#242e39')
+ strokePath('M-29 -2Q-20 -1 -15 15 M14 14Q20 4 34 3','#101720',1,[1.2,1])
+ strokePath('M-29 -15Q-26 -20 -23 -17Q-19 -8 -13 -7Q-8 -6 -3 -7','#778795',1.2)
+ strokePath('M23 11Q30 8 36 7','#6c7b89',1.3)
+ fillPath('M-5 -18Q-3 -22 0 -22L12 -15L29 0Q22 1 16 -2L-3 -11Z','#212a34',1)
+ for(const [x,y] of [[0,-15],[5,-13],[10,-10],[15,-7],[20,-4],[25,-1]]){
+  strokePath('M'+(x-2)+' '+(y+3)+'L'+(x+3)+' '+y,'#0d151e',3)
+  strokePath('M'+(x-2)+' '+(y+3)+'L'+(x+3)+' '+y,'#f3f6fa',1.8)
+ }
+ ctx.restore()
+ strokePath('M-29 14Q-22 15 -16 17H24Q34 16 40 12','#73818e',.9)
+ return canvas
 }
 function footballer(c,team,k,dir,x,y,run=0,kick=0,air=false,nod=0){
  const [,primary,accent]=clubs[team]

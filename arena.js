@@ -145,6 +145,8 @@ function goal(i){
  }
 }
 
+const jumpGravity=2300
+const fallGravity=3900
 function drive(p,i,dt){
  const controls=i&&net?remoteKeys:pressed
  const stats=classes[p.k%3]
@@ -163,12 +165,20 @@ function drive(p,i,dt){
   jump=controls.has(i?'ArrowUp':'KeyW')
   shoot=i?(controls.has('Enter')||controls.has('NumpadEnter')):controls.has('Space')
  }
- p.vx+=(dir*stats[2]-p.vx)*Math.min(1,dt*23)
- if(jump&&p.y>=floor){p.vy=-stats[3];fx(190,310)}
+ const grounded=p.y>=floor
+ const botPlayer=i===1&&bot
+ p.vx+=(dir*stats[2]-p.vx)*(1-Math.exp(-dt*(grounded?29:21)))
+ p.jumpBuffer=jump&&!p.jumpHeld?0.095:Math.max(0,(p.jumpBuffer||0)-dt)
+ p.jumpHeld=jump
+ if(grounded&&(botPlayer?jump:p.jumpBuffer>0)){
+  p.vy=-stats[3]*1.065
+  p.jumpBuffer=0
+  fx(190,310)
+ }
  p.nod=Math.max(0,p.nod-dt);p.cool=Math.max(0,p.cool-dt);p.wind=Math.max(0,p.wind-dt)
  if(shoot&&!p.cool){p.cool=.36;p.wind=.19;p.hit=false}
  p.x=clamp(p.x+p.vx*dt,42,1200-42)
- p.vy+=1740*dt;p.y+=p.vy*dt
+ p.vy+=(p.vy<0?jumpGravity:fallGravity)*dt;p.y+=p.vy*dt
  if(p.y>floor){p.y=floor;p.vy=0}
 }
 
