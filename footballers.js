@@ -50,6 +50,12 @@ function drawBoot(c,primary,accent){
  c.strokeStyle='#eef6ff';c.lineWidth=2.6;c.stroke()
  }
 }
+// Çene ile tabanın temasını korumak için portreye özel dikey hizalama.
+const headDropByPortrait={
+ 'galatasaray/rafa-leao.webp':12,
+ 'fenerbahce/archie-brown.webp':4,
+ 'deportivo-a-coruna/pierre-emerick-aubameyang.webp':2
+}
 function footballer(c,team,k,dir,x,y,run=0,kick=0,air=false,nod=0){
  const [,primary,accent]=clubs[team]
  c.save();c.translate(x,y);c.scale(dir,1)
@@ -59,7 +65,7 @@ function footballer(c,team,k,dir,x,y,run=0,kick=0,air=false,nod=0){
  c.restore()
 
  const sprite=portraits[team][k]
- c.translate(-12+3*nod,-31+nod)
+ c.translate(-12+3*nod,-31+nod+(sprite.headDrop||0))
  c.rotate(nod*.28)
  const bounds=getHeadBounds(sprite)
  if(bounds){
@@ -99,6 +105,6 @@ for(let team=0;team<names.length;team++){
   const entry=newPortraits.find(r=>r.club===team&&r.name===name)
   if(!entry)throw Error('Portre bulunamadı: '+name)
   const meta=portraitMetadata[entry.path];const image=new Image();image.src=(team>=16?'oyuncular/optimize-portreler/':'oyuncular/O1Draft-Portreler/')+entry.path+'?v='+meta.version
-  portraits[team][k]={image,column:0,count:1,bounds:meta.bounds}
+  portraits[team][k]={image,column:0,count:1,bounds:meta.bounds,headDrop:headDropByPortrait[entry.path]||0}
  })
 }

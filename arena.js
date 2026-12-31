@@ -324,7 +324,8 @@ function step(dt){
   }
   if(!p.wind)p.hit=false
   // 1) Kafa çarpışması
-  contactCircle(p.x+p.dir*2,p.y-85,40,p.vx,p.vy,.84,p)
+  const headDrop=portraits[p.team][p.k].headDrop||0
+  contactCircle(p.x+p.dir*2,p.y-85+headDrop,40,p.vx,p.vy,.84,p)
   // 2) Krampon çarpışması
   contactCircle(p.x+p.dir*bootX,p.y+bootY,19,p.vx,p.vy,.82)
  }
