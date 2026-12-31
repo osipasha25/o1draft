@@ -6,13 +6,8 @@ function leave(){
  avatars.clear();$('roomInfo').textContent=''
 }
 function disposeAvatar(a){scene.remove(a);a.children.forEach(o=>{o.material.map?.dispose();o.material.dispose()})}
-async function send(data){
- if(location.protocol==='file:')throw Error('Çok oyunculu mod için O1Draft klasöründen Baslat.cmd dosyasını aç.')
- const res=await fetch('/room',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(4000)})
- if(!res.ok)throw Error('Sunucuya bağlanılamadı.')
- const reply=await res.json()
- if(reply.error)throw Error(reply.error)
- return reply
+function send(data){
+ return requestGame('/room',data)
 }
 function highlight(){
  for(const [i,b] of [...$('choices').children].entries()){

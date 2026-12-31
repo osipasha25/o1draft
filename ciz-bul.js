@@ -20,15 +20,8 @@ if(/^[A-F0-9]{6}$/.test(invite)){
  $('code').value=invite
  setEntryMode('join')
 }
-async function send(data){
- if(location.protocol==='file:')throw Error('Çevrimiçi oyun için Baslat.cmd ile O1 Draft sunucusunu aç.')
- const response=await fetch('/draw',{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(5000),body:JSON.stringify(data)})
- if(!response.headers.get('content-type')?.includes('application/json')){
-  throw Error('Oda sunucusuna ulaşılamıyor. Çiz Bul çevrimiçi sunucu gerektiriyor.')
- }
- const result=await response.json()
- if(!response.ok||result.error)throw Error(result.error||'Bağlantı kurulamadı.')
- return result
+function send(data){
+ return requestGame('/draw',data)
 }
 function stroke([x,y,u,v,color,width]){
  ctx.lineCap='round';ctx.lineWidth=width;ctx.strokeStyle=color

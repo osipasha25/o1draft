@@ -4808,9 +4808,7 @@ function startDraftRelay(code,role,announcePresence){
   if(draftRelayConnection!==relay)return
   const batch=relay.outbox.slice(0,4)
   try{
-   const response=await fetch('/draft-room',{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(5000),body:JSON.stringify({code,role,sender:mySenderId,key:relay.key,cursor:relay.cursor,messages:batch})})
-   if(!response.ok)throw Error('O1 Draft sunucusuna ulaşılamadı.')
-   const result=await response.json()
+   const result=await requestGame('/draft-room',{code,role,sender:mySenderId,key:relay.key,cursor:relay.cursor,messages:batch})
    if(draftRelayConnection!==relay)return
    if(result.error)throw Error(result.error)
    const connected=Boolean(relay.key)
