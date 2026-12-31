@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Son Harf · O1 Draft</title>
+  <link rel="icon" href="/o1.png">
+  <link rel="stylesheet" href="/son-harf/oyun.css">
+  <script src="/clean-urls.js?v=son-harf"></script>
+  <script defer src="/game-api.js"></script>
+  <script defer src="/son-harf/oyun.js"></script>
+  <script defer src="/admin.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a href="/">← Oyunlar</a>
+    <span>2–8 oyuncu · Çevrimiçi</span>
+  </header>
+  <main>
+    <h1>Son Harf</h1>
+    <section class="panel entrance" id="entrance" aria-label="Çevrimiçi oda">
+      <div class="intro">
+        <div class="example" aria-label="Örnek zincir: kedi, incir, rüzgâr">
+          <span>ked<b>i</b></span><span>↓</span><span><b>i</b>nci<b>r</b></span><span>↓</span><span><b>r</b>üzgâr</span>
+        </div>
+        <p>Önceki kelimenin son harfiyle başlayan bir kelime yaz. Kullanılmış bir kelimeyi yazarsan elenirsin.</p>
+      </div>
+      <form id="lobby">
+        <label for="name">Oyuncu adı</label>
+        <input id="name" maxlength="20" autocomplete="nickname" required>
+        <button id="create" type="submit" class="primary">Oda kur</button>
+        <hr>
+        <label for="code">Oda kodu</label>
+        <div class="input-row">
+          <input id="code" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" autocomplete="off" placeholder="4 rakam">
+          <button id="join" type="submit">Katıl</button>
+        </div>
+      </form>
+    </section>
+    <section id="room" hidden aria-label="Son Harf odası">
+      <div class="room-bar">
+        <div>Oda kodu <strong id="room-code"></strong></div>
+        <div class="room-actions">
+          <button id="invite" type="button">Daveti kopyala</button>
+          <button id="leave" type="button">Odadan çık</button>
+        </div>
+      </div>
+      <div class="room-grid">
+        <div class="panel play">
+          <h2 id="status" aria-live="polite"></h2>
+          <div id="chain" hidden>
+            <div id="last-word"></div>
+            <div id="next-letter" class="letter"></div>
+          </div>
+          <button id="start" class="primary" type="button" hidden>Turu başlat</button>
+          <form id="play-form" hidden>
+            <label for="word">Kelimen</label>
+            <div class="input-row">
+              <input id="word" maxlength="36" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+              <button type="submit" class="primary">Gönder</button>
+            </div>
+          </form>
+          <p id="eliminated" hidden>Elendin. Turu izlemeye devam edebilirsin.</p>
+        </div>
+        <aside class="panel details">
+          <h2>Oyuncular</h2>
+          <ol id="players"></ol>
+          <h2>Son kelimeler</h2>
+          <ol id="history"></ol>
+        </aside>
+      </div>
+    </section>
+    <p id="notice" role="status"></p>
+  </main>
+</body>
+</html>

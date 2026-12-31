@@ -1,4 +1,5 @@
 const {drawing,draftRelay}=require('./party-server.js')
+const {wordChain,activeWordRooms}=require('./son-harf-server.js')
 const http=require('node:http'),fs=require('node:fs'),os=require('node:os'),crypto=require('node:crypto')
 const {online,authenticate,activeGames}=require('./online-server.js')
 const rooms=new Map(),maps=require('./parkur/maps.js')
@@ -81,9 +82,12 @@ const pageFiles=new Map([
  ['/ciz-bul','ciz-bul.html'],
  ['/milyoner','milyoner.html'],
  ['/kariyer','kariyer.html'],
+ ['/son-harf','son-harf/index.html'],
+ ['/son-harf/','son-harf/index.html'],
  ['/futdraft/draft','futdraft/draft.html']
 ])
-const gameHandlers={'/room':api,'/duel':online,'/draw':drawing,'/draft-room':draftRelay}
+files.push('son-harf/index.html','son-harf/oyun.css','son-harf/oyun.js')
+const gameHandlers={'/room':api,'/duel':online,'/draw':drawing,'/draft-room':draftRelay,'/word-chain':wordChain}
 const staticOrigin='https://o1draft.onrender.com'
 const server=http.createServer(async(req,res)=>{
  try{
@@ -107,10 +111,9 @@ const server=http.createServer(async(req,res)=>{
  res.setHeader('Cache-Control','no-store')
  if(!authenticate(body.password,req.socket.remoteAddress)){res.writeHead(403);return res.end()}
  const parkour=[...rooms].map(([code,r])=>({code,game:'parkur',count:r.players.size}))
- return res.end(JSON.stringify({rooms:[...parkour,...activeGames()]}))
+ return res.end(JSON.stringify({rooms:[...parkour,...activeGames(),...activeWordRooms()]}))
  }
- const handlers={'/room':api,'/duel':online,'/draw':drawing,'/draft-room':draftRelay}
- return res.end(JSON.stringify(handlers[req.url](body)))
+ return res.end(JSON.stringify(gameHandler(body)))
  }
  const pathname=new URL(req.url,'http://localhost').pathname
  const name=pageFiles.get(pathname)??pathname.slice(1)

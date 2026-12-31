@@ -1,0 +1,112 @@
+:root {
+  color-scheme: dark;
+  background: #101a1b;
+  color: #f3f5e8;
+  font: 16px/1.5 system-ui, sans-serif;
+  --line: #385052;
+  --muted: #becdca;
+  --lime: #d3f883;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+.top, main { width: min(960px, calc(100% - 28px)); margin-inline: auto; }
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 58px;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+.top a { color: var(--lime); text-decoration: none; font-weight: 650; padding-block: 8px; }
+main { padding-block: 22px 40px; }
+h1 { margin: 0 0 16px; font-size: clamp(40px, 8vw, 72px); line-height: 1.05; letter-spacing: -.065em; }
+h2, p { margin: 0; }
+h2 { font-size: 1.08rem; }
+.panel { background: #192a2c; border: 1px solid var(--line); border-radius: 14px; }
+.entrance { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
+.intro {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 16px;
+  padding: clamp(18px, 4vw, 36px);
+  background: radial-gradient(ellipse at 16% 12%, #2d5b5a, #192c2e 78%);
+}
+.intro p { max-width: 41ch; color: #e1eae4; }
+.example { display: grid; gap: 1px; }
+.example span:nth-child(odd) {
+  width: max-content;
+  padding: 1px 12px 4px;
+  border-radius: 8px;
+  background: #fbf0d5;
+  color: #183437;
+  font-size: clamp(23px, 4vw, 31px);
+  font-weight: 750;
+}
+.example b, .example span:nth-child(even) { color: #b8df70; }
+.example b { color: #315b23; box-shadow: 0 2px #83a94d; }
+#lobby { display: grid; gap: 8px; padding: clamp(18px, 4vw, 36px); }
+label { display: block; font-size: 14px; color: var(--muted); }
+input, button { font: inherit; }
+input {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 11px;
+  min-height: 44px;
+  border: 1px solid #587172;
+  border-radius: 8px;
+  background: #101d1e;
+  color: inherit;
+}
+button {
+  min-height: 44px;
+  padding: 7px 12px;
+  border: 1px solid #547375;
+  border-radius: 8px;
+  background: #263d3f;
+  color: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+button.primary { border-color: var(--lime); background: var(--lime); color: #172211; }
+button:hover:enabled { filter: brightness(1.12); }
+button:disabled { cursor: default; opacity: .55; }
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+hr { width: 100%; border: 0; border-top: 1px solid var(--line); margin: 10px 0 4px; }
+.input-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.room-bar, .room-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.room-bar { justify-content: space-between; margin-bottom: 12px; }
+#room-code { color: var(--lime); margin-left: 5px; letter-spacing: .1em; }
+.room-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 12px; }
+.play, .details { padding: clamp(15px, 3vw, 26px); min-width: 0; overflow-wrap: anywhere; }
+.play { min-height: 220px; }
+.play h2 { margin-bottom: 14px; font-size: clamp(19px, 3vw, 28px); }
+#chain { display: flex; align-items: center; gap: 14px; margin: 12px 0 18px; }
+#last-word { color: var(--muted); }
+.letter {
+  padding: 5px 15px;
+  border-radius: 8px;
+  background: var(--lime);
+  color: #172211;
+  font-size: 30px;
+  font-weight: 850;
+  text-align: center;
+}
+#play-form label { margin-bottom: 5px; }
+.details ol { padding-left: 1.5em; margin: 6px 0 16px; color: var(--muted); }
+.details ol:last-child { margin-bottom: 0; }
+.details li { padding-block: 3px; }
+.details li.active { color: var(--lime); font-weight: 750; }
+.details li.out { color: #f4bca7; }
+#history { max-height: 260px; overflow: auto; }
+#notice { color: #ffd5a5; min-height: 1.5em; margin-top: 10px; }
+@media (max-width: 640px) {
+  .entrance, .room-grid { grid-template-columns: 1fr; }
+  .example { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .example span:nth-child(even) { transform: rotate(-90deg); }
+  .room-actions button { font-size: 14px; }
+}

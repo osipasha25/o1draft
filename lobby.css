@@ -32,7 +32,7 @@ h1 { margin-bottom: 13px; font-size: clamp(28px, 4vw, 42px); line-height: 1.1; l
   transition: border-color .15s, background-color .15s;
 }
 .card:hover { border-color: #8baa75; background: #252e23; }
-.card img {
+.card img, .card .word-cover {
   grid-column: 1/-1;
   display: block;
   width: 100%;
@@ -45,7 +45,7 @@ h1 { margin-bottom: 13px; font-size: clamp(28px, 4vw, 42px); line-height: 1.1; l
 .card span { padding-right: 12px; color: var(--lime); }
 @media (max-width: 760px) {
   .library { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
-  .card img { height: clamp(79px, 22vw, 132px); }
+  .card img, .card .word-cover { height: clamp(79px, 22vw, 132px); }
 }
 @media (max-width: 450px) {
   .site-header { min-height: 50px; }
@@ -57,7 +57,7 @@ h1 { margin-bottom: 13px; font-size: clamp(28px, 4vw, 42px); line-height: 1.1; l
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
 
 @media (max-width: 360px) {
-  .card img { height: 73px; }
+  .card img, .card .word-cover { height: 73px; }
   .card div { padding-block: 6px; }
 }
 .site-header { justify-content: space-between; }
@@ -132,3 +132,25 @@ h1 { margin-bottom: 13px; font-size: clamp(28px, 4vw, 42px); line-height: 1.1; l
   letter-spacing: .12em;
   text-shadow: 0 2px 8px #000;
 }
+
+.card .word-cover {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(3px, .65vw, 9px);
+  background: radial-gradient(ellipse at 65% 20%, #306364, #14292d 78%);
+}
+.word-cover b {
+  display: grid;
+  place-items: center;
+  width: clamp(19px, 6.4vw, 49px);
+  aspect-ratio: 1;
+  border-radius: 15%;
+  background: #f4ebd4;
+  color: #153034;
+  box-shadow: 0 4px 0 #a99e84, 0 10px 18px #0b1718a0;
+  font: 850 clamp(13px, 3vw, 32px)/1 system-ui, sans-serif;
+}
+.word-cover b:nth-child(4) { width: auto; background: transparent; color: #d3f883; box-shadow: none; }
+.word-cover b:last-child { background: #d3f883; box-shadow: 0 4px 0 #81a64c, 0 10px 18px #0b1718a0; }

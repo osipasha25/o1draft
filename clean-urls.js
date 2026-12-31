@@ -10,6 +10,8 @@
   ['/ciz-bul.html','/ciz-bul'],
   ['/milyoner.html','/milyoner'],
   ['/kariyer.html','/kariyer'],
+  ['/son-harf','/son-harf/'],
+  ['/son-harf/index.html','/son-harf/'],
   ['/futdraft/draft.html','/futdraft/draft']
  ])
  const current=cleanPaths.get(location.pathname)
