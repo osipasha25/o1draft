@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="/son-harf/oyun.css">
   <link rel="stylesheet" href="/renk-baskini/oyun.css">
   <script defer src="/game-api.js"></script>
-  <script defer src="/renk-baskini/oyun.js"></script>
+  <script defer src="/renk-baskini/oyun.js?v=compact"></script>
   <script defer src="/admin.js"></script>
 </head>
 <body>
@@ -38,7 +38,7 @@
         <div class="room-bar"><h2 id="status" aria-live="polite"></h2><strong id="seconds" hidden></strong></div>
         <ul id="scores"></ul>
         <button class="primary" id="start" hidden>Maçı başlat</button>
-        <canvas id="board" width="720" height="480" aria-label="Renk Baskını arenası" hidden></canvas>
+        <canvas id="board" width="720" height="450" aria-label="Renk Baskını arenası" hidden></canvas>
         <p class="keys" id="keys" hidden>Yön tuşları veya WASD ile hareket et.</p>
         <div class="controls" id="controls" hidden>
           <button data-direction="up" aria-label="Yukarı">↑</button>

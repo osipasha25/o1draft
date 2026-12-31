@@ -1,15 +1,15 @@
 const { randomInt, randomUUID } = require('node:crypto')
 
-const width = 24
-const height = 16
-const stepMs = 125
+const width = 16
+const height = 10
+const stepMs = 80
 const duration = 60_000
 const rooms = new Map()
-const spawns = [[2, 2], [21, 13], [21, 2], [2, 13]]
+const spawns = [[1, 1], [14, 8], [14, 1], [1, 8]]
 const directions = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }
 const walls = new Set()
-for (const [x, y] of [[7, 5], [16, 5], [7, 10], [16, 10]]) {
-  for (let offset = -1; offset <= 1; offset++) walls.add(y * width + x + offset)
+for (const [x, y] of [[5, 3], [9, 6]]) {
+  for (let offset = 0; offset < 2; offset++) walls.add(y * width + x + offset)
 }
 
 function advance(room, now) {
