@@ -1,6 +1,7 @@
 const {drawing,draftRelay}=require('./party-server.js')
 const {wordChain,activeWordRooms}=require('./son-harf-server.js')
 const {paintArena,activePaintRooms}=require('./renk-server.js')
+const {attachGameSocket}=require('./game-socket.js')
 const http=require('node:http'),fs=require('node:fs'),os=require('node:os'),crypto=require('node:crypto')
 const {online,authenticate,activeGames}=require('./online-server.js')
 const rooms=new Map(),maps=require('./parkur/maps.js')
@@ -127,6 +128,7 @@ const server=http.createServer(async(req,res)=>{
  fs.createReadStream(__dirname+'/'+name).on('error',()=>res.destroy()).pipe(res)
  }catch{res.writeHead(400,{'Content-Type':'application/json'});res.end(JSON.stringify({error:'İstek işlenemedi.'}))}
 })
+attachGameSocket(server,gameHandlers,staticOrigin)
 const port=Number(process.env.PORT||process.env.O1_PORT)||8787
 server.listen(port,'0.0.0.0',()=>{
  if(process.argv.includes('--open'))require('node:child_process').spawn('explorer.exe',['http://localhost:'+port],{windowsHide:true})

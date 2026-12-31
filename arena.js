@@ -618,6 +618,8 @@ async function duel(action){
  net=session;phase=0;menu()
  async function poll(){
  if(net!==session)return
+ const began=performance.now()
+ let interval=40
  try{
  const snapshot=!session.side&&state!=='menu'?{players,ball,seconds,score,freeze,banner,elapsed,shake,state}:undefined
  const reply=await roomRequest('arena',{code:session.code,key:session.key,pick:session.pick,input:[...pressed],state:snapshot})
@@ -636,8 +638,8 @@ async function duel(action){
  state='ended';$('arena-touch').hidden=true;draw();$('dialog').hidden=false;$('result').textContent=score.join(' – ');$('again').hidden=true
  }else {state='live';$('dialog').hidden=true}
  }
- }catch(e){if(net===session)$('net-status').textContent=e.message}
- if(net===session)setTimeout(poll,50)
+ }catch(e){interval=1000;if(net===session)$('net-status').textContent=e.message}
+ if(net===session)setTimeout(poll,Math.max(8,interval-(performance.now()-began)))
  }
  poll()
  }catch(e){$('net-status').textContent=e.message}

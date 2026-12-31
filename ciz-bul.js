@@ -51,13 +51,15 @@ function render(info){
 let command=null
 async function poll(){
  if(!state)return
+ const began=performance.now()
+ let interval=120
  const lines=pending.splice(0,64),item=command
  command=null
  const data=item||{action:lines.length?'draw':'read',lines}
  if(item)pending.unshift(...lines)
  try{render(await send({code:state.code,key:state.key,revision,cursor,...data}))}
- catch(e){$('status').textContent=e.message}
- setTimeout(poll,lines.length?90:240)
+ catch(e){interval=1000;$('status').textContent=e.message}
+ setTimeout(poll,Math.max(15,(pending.length&&interval===120?65:interval)-(performance.now()-began)))
 }
 $('entry').onsubmit=async event=>{
  event.preventDefault()

@@ -115,7 +115,7 @@
         pendingPoll = undefined
         connectPoll()
       }
-    }, connectionError ? 1800 : 800)
+    }, connectionError ? 1800 : state.phase === 'playing' ? 220 : 550)
   }
 
   async function act(action, fields, control) {

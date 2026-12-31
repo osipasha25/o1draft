@@ -49,19 +49,39 @@ function sync(s,enter=false){
  ctx.font='bold 30px Segoe UI';ctx.textAlign='center';ctx.fillStyle='white';ctx.fillText(p.nick,160,42,300)
  const label=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(tag)}))
  label.scale.set(2.5,.5,1);label.position.y=2.35;a.add(label)
+ a.position.fromArray(p.pos)
+ a.userData.target=a.position.clone()
  scene.add(a);avatars.set(p.id,a)
  }
- const a=avatars.get(p.id);a.position.fromArray(p.pos);a.visible=a.position.distanceTo(pos)>.85
+ const a=avatars.get(p.id)
+ a.userData.target.fromArray(p.pos)
+ if(a.position.distanceToSquared(a.userData.target)>16)a.position.copy(a.userData.target)
  }
  for(const [id,a] of avatars)if(!live.has(id)){disposeAvatar(a);avatars.delete(id)}
 }
+function drawRemotePlayers(dt){
+ const blend=1-Math.exp(-dt*20)
+ for(const a of avatars.values()){
+  a.position.lerp(a.userData.target,blend)
+  a.visible=a.position.distanceTo(pos)>.85
+ }
+}
 async function poll(r){
  if(room!==r)return
+ const began=performance.now()
  try{
  const s=await send({key:r.key,code:r.code,round:r.round,pos:pos.toArray(),finish:r.finish,vote:r.vote})
  if(room!==r)return
- sync(s);setTimeout(()=>poll(r),s.remaining?250:65)
- }catch(e){if(room===r){leave();panel('home','Bağlantı kesildi',e.message)}}
+ r.failures=0
+ sync(s);setTimeout(()=>poll(r),Math.max(8,(s.remaining?250:48)-(performance.now()-began)))
+ }catch(e){
+ if(room!==r)return
+ r.failures=(r.failures||0)+1
+ if(e.transient&&r.failures<=3){
+  $('roomInfo').textContent='Bağlantı yeniden kuruluyor…'
+  setTimeout(()=>poll(r),400*r.failures)
+ }else{leave();panel('home','Bağlantı kesildi',e.message)}
+ }
 }
 async function connect(action){
  const publicJoin=action==='public'

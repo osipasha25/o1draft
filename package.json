@@ -2,5 +2,10 @@
   "name": "o1-draft",
   "version": "1.0.0",
   "private": true,
-  "scripts": { "start": "node server.js" }
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "8.23.4"
+  }
 }

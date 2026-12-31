@@ -4806,6 +4806,7 @@ function startDraftRelay(code,role,announcePresence){
  draftRelayConnection=relay
  async function poll(){
   if(draftRelayConnection!==relay)return
+  let interval=120
   const batch=relay.outbox.slice(0,4)
   try{
    const result=await requestGame('/draft-room',{code,role,sender:mySenderId,key:relay.key,cursor:relay.cursor,messages:batch})
@@ -4817,8 +4818,8 @@ function startDraftRelay(code,role,announcePresence){
    relay.outbox.splice(0,batch.length)
    if(!connected){setOnlineStatus('Oda bağlantısı kuruldu.');announcePresence()}
    result.messages.forEach(handleIncomingOnlineMsg)
-  }catch(e){if(draftRelayConnection===relay)setOnlineStatus(e.message)}
-  if(draftRelayConnection===relay)setTimeout(poll,250)
+  }catch(e){interval=1000;if(draftRelayConnection===relay)setOnlineStatus(e.message)}
+  if(draftRelayConnection===relay)setTimeout(poll,interval)
  }
  poll()
 }

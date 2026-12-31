@@ -195,7 +195,7 @@ $('setup').onsubmit=async e=>{
    async function poll(){
     if(id!==version||over())return
     if(!pending)await sync()
-    if(id===version)setTimeout(poll,450)
+    if(id===version)setTimeout(poll,220)
    }
    poll()
   }else draw()
