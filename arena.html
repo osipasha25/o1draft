@@ -1,14 +1,25 @@
 <!doctype html><html lang="tr" class="page-arena"><meta charset="UTF-8">
 <script src="clean-urls.js"></script>
 <script src="game-api.js?v=stream"></script><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kafa Arenası • O1 Draft</title><link rel="icon" href="o1.png"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="arena.css">
+<title>Kafa Arenası • O1 Draft</title><link rel="icon" href="o1.png"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="arena.css?v=invite">
 <link rel="stylesheet" href="mobile.css">
 <header><nav><a href="index.html"><strong><img class="o1-brand" src="o1.png" alt="O1"> Draft</strong></a><a href="index.html">← Ana menü</a><button id="pause" hidden>Mola</button><button id="mute"></button></nav></header>
 <main>
 <div id="setup">
 <div class="intro"><div><b>01 / 02</b><h1>Kafa Arenası</h1><p id="hint">Maç modunu ve iki takımı seç.</p></div>
 <div class="modes"><button id="bot" class="on">Bota karşı</button><button id="duo">Aynı klavye</button><button id="net">Özel oda</button></div></div>
-<form id="net-room" hidden><button type="button" id="net-create">Oda kur</button> <input id="net-code" maxlength="8" placeholder="Oda kodu"> <button>Katıl</button> <span id="net-status" role="status"></span></form><div id="panels"></div>
+<form id="net-room" hidden>
+ <div class="net-controls"><button type="button" id="net-create">Oda kur</button>
+ <input id="net-code" maxlength="4" inputmode="numeric" autocomplete="off" placeholder="4 rakam" aria-label="Oda kodu">
+ <button id="net-join">Katıl</button></div>
+ <span id="net-status" role="status"></span>
+ <div id="net-invite" class="net-controls" hidden>
+  <button type="button" id="net-copy-code">Kodu kopyala</button>
+  <button type="button" id="net-copy-link">Davet bağlantısını kopyala</button>
+  <span id="net-copy-status" role="status"></span>
+  <input id="net-copy-value" aria-label="Kopyalanacak davet bilgisi" readonly hidden>
+ </div>
+</form><div id="panels"></div>
 <footer><button id="prev" hidden>← Takım seçimi</button><button class="play" id="next">Futbolcuları seç →</button></footer>
 </div>
 <div id="match" hidden>
@@ -25,4 +36,4 @@
   <button type="button" data-key="ArrowUp">Zıpla</button><button type="button" data-key="Enter">Şut</button>
  </div>
 </div><div id="keys"></div></main>
-<script src="touch-input.js"></script><script src="fx.js"></script><script src="footballers.js?v=head-fit"></script><script src="online.js?v=rooms"></script><script src="arena.js?v=stream"></script><script src="admin.js"></script></html>
+<script src="touch-input.js"></script><script src="fx.js"></script><script src="footballers.js?v=head-fit"></script><script src="online.js?v=rooms"></script><script src="arena.js?v=invite"></script><script src="admin.js"></script></html>

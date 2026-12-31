@@ -17,6 +17,7 @@ function menu(){
  $('net').classList.toggle('on',netMode)
  $('duo').classList.toggle('on',!netMode&&!bot)
  $('net-room').hidden=!netMode
+ $('net-invite').hidden=!netMode||net?.side!==0
  $('prev').hidden=!phase
  document.querySelector('.intro b').textContent=phase?'02 / 02':'01 / 02'
  $('hint').textContent=phase?'Her takım için bir futbolcu seç.':'Maç modunu ve iki takımı seç.'
@@ -611,10 +612,40 @@ function frame(now){
 $('net').onclick=()=>{netMode=true;bot=false;phase=0;menu()}
 $('net-create').onclick=()=>duel('create')
 $('net-room').onsubmit=e=>{e.preventDefault();duel('join')}
-async function duel(action){
- net=null
+$('net-code').oninput=()=>{$('net-code').value=$('net-code').value.replace(/\D/g,'').slice(0,4)}
+async function copyInvite(type){
+ if(!net||net.side!==0)return
+ const url=new URL('/arena',location.origin)
+ url.searchParams.set('room',net.code)
+ const value=type==='code'?net.code:url.href
+ const field=$('net-copy-value')
  try{
- const session=await roomRequest('arena',{action,code:$('net-code').value.trim().toUpperCase()})
+ await navigator.clipboard.writeText(value)
+ field.hidden=true
+ $('net-copy-status').textContent=type==='code'?'Oda kodu kopyalandı.':'Davet bağlantısı kopyalandı.'
+ }catch{
+ field.value=value;field.hidden=false;field.focus();field.select()
+ $('net-copy-status').textContent='Seçili metni kopyalayabilirsin.'
+ }
+}
+$('net-copy-code').onclick=()=>copyInvite('code')
+$('net-copy-link').onclick=()=>copyInvite('link')
+async function duel(action){
+ const code=$('net-code').value
+ if(action==='join'&&!/^\d{4}$/.test(code)){
+  $('net-status').textContent='Dört rakamlı oda kodunu yaz.'
+  $('net-code').focus()
+  return
+ }
+ net=null
+ $('net-invite').hidden=true
+ $('net-copy-value').hidden=true
+ $('net-copy-status').textContent=''
+ $('net-create').disabled=$('net-join').disabled=true
+ $('net-status').textContent='Bağlanılıyor…'
+ try{
+ const session=await roomRequest('arena',{action,code})
+ if(!netMode)return
  net=session;phase=0;menu()
  async function poll(){
  if(net!==session)return
@@ -643,7 +674,13 @@ async function duel(action){
  }
  poll()
  }catch(e){$('net-status').textContent=e.message}
+ finally{$('net-create').disabled=$('net-join').disabled=false}
 }
 const localChange=$('change').onclick
 $('change').onclick=()=>{net=null;remoteKeys.clear();$('again').hidden=false;localChange()}
+const invitedCode=new URLSearchParams(location.search).get('room')
+if(/^\d{4}$/.test(invitedCode)){
+ netMode=true;bot=false;$('net-code').value=invitedCode
+ $('net-status').textContent='Davete katılmak için Katıl’a bas.'
+}
 menu();stadium();requestAnimationFrame(frame)
